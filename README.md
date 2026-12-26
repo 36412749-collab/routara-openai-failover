@@ -1,0 +1,51 @@
+# What answered after a 503?
+
+[中文说明](README.zh-CN.md) · [Run the offline lab in Colab](https://colab.research.google.com/github/36412749-collab/routara-openai-failover/blob/main/lab.ipynb) · [Routara field notes](https://routara.ai/guides/openai-sdk-provider-failover?utm_source=github&utm_medium=repository&utm_campaign=failover_lab)
+
+A two-request experiment with the OpenAI Python SDK and Routara. When a primary model has no eligible route, the optional `X-Fallback-Models` header can allow a different model to answer. This lab checks the response headers, the model in the body and a short text assertion. It stops when the evidence is ambiguous.
+
+Maintained by the Routara team. The code is MIT-licensed. The hosted API is a separate service.
+
+## Try it without an account
+
+Use Python 3.12 in a fresh virtual environment. Package installation needs internet access. The default run uses an in-memory HTTP transport. It never calls a model or reads a Routara key.
+
+```sh
+git clone https://github.com/36412749-collab/routara-openai-failover.git
+cd routara-openai-failover
+python -m pip install -r requirements.txt
+python -m unittest -v
+python failover.py
+```
+
+The output includes `"mode": "offline-fixtures"`. Try removing the route header in the simulator and watch the result change to `inconclusive`. The tests also cover a healthy primary, authentication and rate errors, empty output and an inconsistent model ID.
+
+## What we observed on 26 December 2026
+
+A live, non-streaming, text-only probe used Python 3.12.3, openai 3.76.1 and zero SDK retries. The prompt was `Reply only with ROUTE_OK` with a 128 token limit. Both requests used the same body and the same listed model, `deepseek-deepseek-r1-0528-qwen3-8b`, which had no active route at the time.
+
+| Variant | X-Fallback-Models | HTTP | Observation |
+| --- | --- | --- | --- |
+| A | omitted | 503 | model_not_available |
+| B | openai-gpt-5-4-mini | 200 | ROUTE_OK |
+
+For B the requested-model header matched the primary. Both `x-routara-routed-model` and `response.model` were `openai-gpt-5-4-mini`. [Selected fields from the live test](observation.json) are separate from the synthetic fixtures in [failover.py](failover.py). We did not disable a working route.
+
+## Optional live run
+
+Use your own authorized test key in the environment variable `ROUTARA_API_KEY`. Never paste a key into an issue, notebook or source file. Review [the catalog](https://routara.ai/catalog) and [pricing](https://routara.ai/pricing). The live command can send up to two real requests and consume credit. A model that is offline today may be working tomorrow.
+
+```sh
+python failover.py --live
+```
+
+Override both IDs with `--primary MODEL_ID --backup MODEL_ID`. Only a 503 with `model_not_available` triggers B. A successful A, a missing header, or any other failure gives exit code 2. Exit code 0 requires all assertions to pass. Zero **SDK** retries does not disable internal gateway routing.
+
+## What this experiment can establish
+
+- A model ID change can demonstrate **cross-model fallback**. A different model may have a different price, output format and tool behavior.
+- Provider failover **within one model** needs channel-level evidence. Model IDs alone cannot establish which upstream served a request.
+- A 200 with missing or incorrect text fails this check. A correct marker does not establish quality, uptime, billing accuracy or streaming behavior.
+- For a fixed-model evaluation, omit the fallback header. Avoid replaying tool calls or a stream that has already produced output.
+
+[OpenAI Python SDK](https://github.com/openai/openai-python) · [Gateway selection guide](https://routara.ai/guides/compare-llm-gateways)

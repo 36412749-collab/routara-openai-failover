@@ -1,0 +1,36 @@
+# 收到 503 后，究竟是哪个模型回答了请求？
+
+这是 Routara 团队公开的 OpenAI Python SDK 对照实验。我们固定请求体，关闭 SDK 自动重试，只改变是否提供备用模型。测试脚本同时核对状态码、响应头、正文模型名和预期文本。
+
+[英文说明](README.md) · [在 Colab 运行离线实验](https://colab.research.google.com/github/36412749-collab/routara-openai-failover/blob/main/lab.ipynb) · [官网实测记录](https://routara.ai/guides/openai-sdk-provider-failover?utm_source=github&utm_medium=repository&utm_campaign=failover_lab)
+
+## 离线试一次
+
+建议在 Python 3.12 虚拟环境内运行。安装依赖需要联网。默认模式在内存中模拟 HTTP 响应，不需要账号或密钥，不会向模型发请求。
+
+```sh
+git clone https://github.com/36412749-collab/routara-openai-failover.git
+cd routara-openai-failover
+python -m pip install -r requirements.txt
+python -m unittest -v
+python failover.py
+```
+
+输出中的 `offline-fixtures` 表明这是模拟数据。可尝试删除模拟响应的路由头，看看结论如何变成证据不足。
+
+## 线上实测
+
+2026 年 12 月 26 日，Python 3.12.3、openai 3.76.1。首选模型 `deepseek-deepseek-r1-0528-qwen3-8b` 当时在目录中，但没有可用线路。我们没有关停线上通道。
+
+| 请求 | 设置 | 结果 |
+| --- | --- | --- |
+| A | 只指定首选模型 | HTTP 503，model_not_available |
+| B | 增加 X-Fallback-Models，允许 openai-gpt-5-4-mini | HTTP 200，ROUTE_OK |
+
+B 的请求模型头对应原模型，实际路由头和正文中的模型都对应备用模型。详见[实测字段摘录](observation.json)。此例验证的是跨模型回退。同一模型内部更换供应商需要通道级证据。本次没有测试流式中断、工具执行、计费或长期可用率。
+
+## 按需连接真实 API
+
+先核对[当前模型](https://routara.ai/catalog)和[价格](https://routara.ai/pricing)。只在自己的环境变量中设置 ROUTARA_API_KEY。使用 `python failover.py --live` 最多会发起两次真实请求，可能产生费用。可以用 `--primary` 和 `--backup` 指定模型。可用性随时会变，不要为了复现关停服务。
+
+只有 A 返回 HTTP 503 且错误码是 model_not_available 才会发起 B。如果首选模型已恢复、文本为空或实际模型不符，脚本返回退出码 2，表示未能验证回退。只有满足全部条件时才返回 0。做固定模型评测时，请省略备用模型头。
