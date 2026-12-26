@@ -1,0 +1,24 @@
+[
+  {
+    "request": "example-01",
+    "kind": "attempt",
+    "provider": "A",
+    "model": "fixed-model",
+    "status": 503,
+    "output_started": false
+  },
+  {
+    "request": "example-01",
+    "kind": "attempt",
+    "provider": "B",
+    "model": "fixed-model",
+    "status": 200,
+    "checked_text": true
+  },
+  {
+    "request": "example-01",
+    "kind": "settled",
+    "provider": "B",
+    "model": "fixed-model"
+  }
+]

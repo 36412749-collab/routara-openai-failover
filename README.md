@@ -6,6 +6,10 @@ A two-request experiment with the OpenAI Python SDK and Routara. When a primary 
 
 Maintained by the Routara team. The code is MIT-licensed. The hosted API is a separate service.
 
+## Did a different provider answer with the same model?
+
+Run `python check_trace.py` with just the standard library. Change a single field to distinguish a provider switch, a retry, a model change and a result with missing evidence. [Read the trace lab and the three-model field notes](PROVIDER-TRACE.md).
+
 ## Try it without an account
 
 Use Python 3.12 in a fresh virtual environment. Package installation needs internet access. The default run uses an in-memory HTTP transport. It never calls a model or reads a Routara key.
