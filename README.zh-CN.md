@@ -8,6 +8,8 @@
 
 在仓库根目录运行 `python check_trace.py`，只用标准库。示例按一次请求的两次路由尝试和一条结算记录，区分换供应商、同供应商重试、换模型和证据不足。把两次尝试的请求编号改成不同值，结果应为 `inconclusive`。示例数据由本地构造，线上三模型观察单独列出。[查看验证步骤与实测](PROVIDER-TRACE.md) · [Routara 技术指南](https://routara.ai/guides/openai-sdk-provider-failover?utm_source=github&utm_medium=repository&utm_campaign=provider_trace#provider-trace)
 
+[逐个修改字段，核对四个反例](https://hackmd.io/@routara/r1D_3lTbQg) · [打开交互实验](https://codepen.io/editor/routara/pen/01a2b17e-135e-7285-93ac-5c8d078459cb) · [在 Colab 运行同模型实验](https://colab.research.google.com/github/36412749-collab/routara-openai-failover/blob/main/provider-trace.ipynb)
+
 ## 离线试一次
 
 建议在 Python 3.12 虚拟环境内运行。安装依赖需要联网。默认模式在内存中模拟 HTTP 响应，不需要账号或密钥，不会向模型发请求。

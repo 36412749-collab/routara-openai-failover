@@ -23,6 +23,12 @@ The first command prints `provider_changed` for the synthetic [three-event trace
 
 Each label assumes an ordered trace covering **one logical request, two route attempts and one final charge**. The tool checks supplied fields. It cannot authenticate provider logs or tell whether events are missing from your export. A decline alone never grants permission to retry. Respect error classes, budgets and provider policies.
 
+## Interactive versions
+
+- [Run the checker in a self-contained notebook](https://colab.research.google.com/github/36412749-collab/routara-openai-failover/blob/main/provider-trace.ipynb) or [read the saved outputs](provider-trace.ipynb).
+- [Switch among five request traces](https://codepen.io/editor/routara/pen/01a2b17e-135e-7285-93ac-5c8d078459cb) to see why a successful HTTP response can be ambiguous.
+- [Estimate how eligibility and shared outages affect recovery](https://observablehq.com/@routara/a-second-route-for-the-same-model-how-many-requests-recover) with a synthetic 10,000-request example.
+
 ## A real observation, kept separate from the fixture
 
 On December 26, 2026 we compared three fixed-model requests in one Routara diagnostic. The first route declined each before sending output. A different route completed each requested model. We checked the answer text, gateway attempt logs and final settlement by time and model. This is an aggregate observation from the service operator. It is not a raw request trace or an uptime benchmark.
