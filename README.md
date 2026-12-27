@@ -8,6 +8,8 @@
 
 ## What if HTTP 200 contains invalid tool arguments?
 
+[Live recovery, 28 December](tool-failover/README.md#live-recovery) · One client POST per test, a rejected HTTP 200 on the first route, a valid tool call on the second and one settlement each for JSON and SSE. [Check the saved results](tool-failover/verify_recovery.py) or [replay the final client response with Langfuse and MLflow](tool-failover/README.md#client-tracing).
+
 In a controlled replay, the weather tool allowed only Oslo. The first route returned Lima. Routara tried the backup and returned Oslo. If both simulated routes returned Lima, the gateway returned 503 without queueing a charge. This does not establish how often a live provider switch succeeds.
 
 In [six live negative controls](tool-failover/README.md#can-an-http-200-trigger-a-retry-on-the-same-model), two different routes per request returned HTTP 200. Both replies violated the tool schema. The requested model stayed fixed, the client received 503 and no charge settled. [Check each route pair offline](tool-failover/verify_routes.py).

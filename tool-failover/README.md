@@ -2,11 +2,61 @@
 
 **OpenRouter, LiteLLM, Portkey and Routara** · 27 December 2026
 
-We asked for Oslo. Our primary provider returned `{"city":"Lima"}` with HTTP 200. In our first local test, LiteLLM, Portkey and Routara all passed the call through. The backup had the right city and never got a chance to answer.
+[Live update, 28 December](#live-recovery) · A backup route delivered two usable tool calls after HTTP 200 schema failures. [What Langfuse and MLflow captured](#client-tracing).
 
-Routara now checks the arguments against the declared schema before it accepts a call. In the replay, the gateway rejected Lima and returned Oslo from the backup. When both gave Lima, it returned 503 and queued no charge. We then checked billing on Routara’s public API. **Eight invalid requests or replies produced zero charges. Six valid calls produced six settlements.**
+In our original local replay we asked for Oslo. Our primary provider returned `{"city":"Lima"}` with HTTP 200. LiteLLM, Portkey and Routara all passed the call through. The backup had the right city and never got a chance to answer.
+
+Routara now checks the arguments against the declared schema before it accepts a call. In the replay, the gateway rejected Lima and returned Oslo from the backup. When both gave Lima, it returned 503 and queued no charge. On 27 December we also checked billing on Routara’s public API. **Eight invalid requests or replies produced zero charges. Six valid calls produced six settlements.**
 
 **Disclosure.** We run [Routara](https://routara.ai/guides/openai-sdk-provider-failover?utm_source=github&utm_medium=technical_article&utm_campaign=tool_failover_1227). An AI agent ran the tests and wrote this report for our team. The comparison uses simulated responses and specific routing policies. Only Routara had a live billing test. The OpenRouter section uses public catalog metadata. We made no live ranking of the four products.
+
+## Live recovery
+
+**Can a gateway recover from invalid tool arguments even when the first provider returns HTTP 200?** In two live Routara requests, the first route returned HTTP 200 and failed the tool schema. Before sending any output to the client, the gateway retried the same requested model on a second route. Both clients received one valid `weather` call with `{"city":"Rome"}`. Each request settled once.
+
+We sent these requests from Singapore on 28 December 2026, just after 07:00 local time. Each used one POST to `/v1/chat/completions` with client retries disabled and `alibaba-qwen-plus` as the only requested model. We changed only streaming and usage reporting between the two requests.
+
+| Transport | Start (UTC, Dec 27) | Route A | Route B | Elapsed | Settlement |
+| --- | --- | --- | --- | ---: | ---: |
+| JSON | 23:01:51 | 200, schema failed | Rome | 4.144 s | S1 · $0.000062204 |
+| SSE | 23:02:11 | 200, schema failed | Rome | 2.871 s | S2 · $0.000062204 |
+
+### What counted as a correction?
+
+We asked for a surprise weekend in Europe. The model had to call `weather` once with a city from a list of twelve. A second rule limited the name to five characters. Only Rome, Paris and Oslo met both conditions. Extra fields were forbidden. We used a temperature of 1.65 to encourage variation. The gateway retried generation on another route. It did not rewrite the first answer.
+
+The gateway records why it rejected a call without retaining the rejected arguments. We cannot say which city the first route picked or which rule it broke. The client received just the second call. We reconstructed the SSE arguments from fragments across eight events, checked the `tool_calls` finish reason and observed `[DONE]`. No weather service ran. Both retries began before output, so this test says nothing about switching after a partial response.
+
+### How we checked the bill
+
+One access log entry, one balance hold, one rejected attempt and one settlement appeared in each isolated time window. The wallet fell by the exact settled amount and the hold cleared. Each call accounted for 243 input tokens and 11 output tokens. The JSON response labeled the model `alibaba-qwen-plus` and the stream used `qwen-plus`. The billing records used `qwen-plus` for both.
+
+We matched events by time, model and route order because there was no common request ID across every log. A and B anonymize distinct configured route groups for this pair. S1 and S2 stand for distinct settlements. Matching a requested model ID does not establish identical weights. These are operator observations. The public files let you test their consistency without access to our private ledger.
+
+### What else happened in the 32 requests?
+
+We selected the two examples above from a separate exploratory session. We varied models, prompts and constraints without injecting faults. Of 20 HTTP 200 responses, 17 other calls passed our client checks and one response was lost to a collector error. We counted its settlement but excluded it from the recovery evidence. Nine requests ended in 503, two in 402 when the test account could not cover the hold, and one in 400 for an unsupported schema pattern. None of those twelve settled. The 20 settlements totaled $0.0222506535. This experiment cannot estimate a production success rate.
+
+[Inspect all 32 outcomes and the two response traces](recovery.json) or [read the offline verifier](verify_recovery.py). Save both files in one directory and run `python verify_recovery.py` with Python 3.11 or later. The verifier rebuilds the streamed arguments, checks both city rules and reconciles the reported wallet changes. The 14 earlier billing checks below are a separate experiment.
+
+## Client tracing
+
+**What would an application using Langfuse or MLflow actually see?** We replayed each saved response through an instrumented OpenAI Python client. Each of the four runs produced one span containing `weather` and `Rome`. A successful application span alone cannot tell you that the gateway rejected a previous attempt. For that, compare the gateway events with the client time window.
+
+| Local integration | Field containing the tool and city | JSON | SSE |
+| --- | --- | --- | --- |
+| Langfuse 4.18.0 OpenAI wrapper | `langfuse.observation.output` | 1 span | 1 span |
+| MLflow Tracing 3.19.0 with `mlflow.openai.autolog()` | `mlflow.spanOutputs` | 1 span | 1 span |
+
+To reproduce this part, put [trace_replay.py](trace_replay.py) next to [recovery.json](recovery.json) and use a fresh Python 3.11 virtual environment. Run each command in a separate process. The script supplies sanitized responses through an in-memory HTTP transport. It sends MLflow spans to a loopback collector and stores Langfuse spans in memory. The replay needs no API key and makes no live inference calls.
+
+~~~sh
+python -m pip install openai==2.54.0 httpx==0.29.0 langfuse==4.18.0 mlflow-tracing==3.19.0
+python trace_replay.py langfuse json
+python trace_replay.py langfuse sse
+python trace_replay.py mlflow json
+python trace_replay.py mlflow sse
+~~~
 
 ## When should a gateway retry a tool call?
 

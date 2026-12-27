@@ -1,0 +1,706 @@
+{
+  "attempts": [
+    {
+      "sequence": 1,
+      "model": "google-gemini-3-5-flash",
+      "transport": "JSON",
+      "http": 200,
+      "outcome": "response capture incomplete",
+      "settlements": 1,
+      "usd": "0.003836700000"
+    },
+    {
+      "sequence": 2,
+      "model": "openai-gpt-5-4-mini",
+      "transport": "JSON",
+      "http": 200,
+      "outcome": "valid",
+      "settlements": 1,
+      "usd": "0.000200812500"
+    },
+    {
+      "sequence": 3,
+      "model": "openai-gpt-5-4-mini",
+      "transport": "JSON",
+      "http": 503,
+      "outcome": "no_usable_response",
+      "settlements": 0,
+      "usd": "0.000000000000"
+    },
+    {
+      "sequence": 4,
+      "model": "anthropic-claude-sonnet-4-6",
+      "transport": "JSON",
+      "http": 402,
+      "outcome": "insufficient_balance",
+      "settlements": 0,
+      "usd": "0.000000000000"
+    },
+    {
+      "sequence": 5,
+      "model": "anthropic-claude-sonnet-4-6",
+      "transport": "JSON",
+      "http": 402,
+      "outcome": "insufficient_balance",
+      "settlements": 0,
+      "usd": "0.000000000000"
+    },
+    {
+      "sequence": 6,
+      "model": "google-gemini-3-5-flash",
+      "transport": "JSON",
+      "http": 200,
+      "outcome": "valid",
+      "settlements": 1,
+      "usd": "0.001107225000"
+    },
+    {
+      "sequence": 7,
+      "model": "anthropic-claude-sonnet-4-6",
+      "transport": "JSON",
+      "http": 200,
+      "outcome": "valid",
+      "settlements": 1,
+      "usd": "0.002709000000"
+    },
+    {
+      "sequence": 8,
+      "model": "anthropic-claude-sonnet-4-6",
+      "transport": "JSON",
+      "http": 503,
+      "outcome": "no_usable_response",
+      "settlements": 0,
+      "usd": "0.000000000000"
+    },
+    {
+      "sequence": 9,
+      "model": "google-gemini-3-5-flash",
+      "transport": "JSON",
+      "http": 200,
+      "outcome": "valid",
+      "settlements": 1,
+      "usd": "0.001694700000"
+    },
+    {
+      "sequence": 10,
+      "model": "anthropic-claude-sonnet-4-6",
+      "transport": "JSON",
+      "http": 200,
+      "outcome": "valid",
+      "settlements": 1,
+      "usd": "0.002705850000"
+    },
+    {
+      "sequence": 11,
+      "model": "google-gemini-3-5-flash",
+      "transport": "SSE",
+      "http": 200,
+      "outcome": "valid",
+      "settlements": 1,
+      "usd": "0.002915325000"
+    },
+    {
+      "sequence": 12,
+      "model": "anthropic-claude-sonnet-4-6",
+      "transport": "JSON",
+      "http": 200,
+      "outcome": "valid",
+      "settlements": 1,
+      "usd": "0.002772000000"
+    },
+    {
+      "sequence": 13,
+      "model": "anthropic-claude-sonnet-4-6",
+      "transport": "SSE",
+      "http": 503,
+      "outcome": "no_usable_response",
+      "settlements": 0,
+      "usd": "0.000000000000"
+    },
+    {
+      "sequence": 14,
+      "model": "google-gemini-3-5-flash",
+      "transport": "JSON",
+      "http": 200,
+      "outcome": "valid",
+      "settlements": 1,
+      "usd": "0.001181250000"
+    },
+    {
+      "sequence": 15,
+      "model": "google-gemini-3-5-flash",
+      "transport": "JSON",
+      "http": 200,
+      "outcome": "valid",
+      "settlements": 1,
+      "usd": "0.001455300000"
+    },
+    {
+      "sequence": 16,
+      "model": "google-gemini-3-5-flash",
+      "transport": "JSON",
+      "http": 503,
+      "outcome": "no_usable_response",
+      "settlements": 0,
+      "usd": "0.000000000000"
+    },
+    {
+      "sequence": 17,
+      "model": "openai-gpt-5-4-mini",
+      "transport": "JSON",
+      "http": 503,
+      "outcome": "no_usable_response",
+      "settlements": 0,
+      "usd": "0.000000000000"
+    },
+    {
+      "sequence": 18,
+      "model": "google-gemini-3-5-flash",
+      "transport": "JSON",
+      "http": 200,
+      "outcome": "valid",
+      "settlements": 1,
+      "usd": "0.001173375000"
+    },
+    {
+      "sequence": 19,
+      "model": "google-gemini-3-5-flash",
+      "transport": "SSE",
+      "http": 503,
+      "outcome": "no_usable_response",
+      "settlements": 0,
+      "usd": "0.000000000000"
+    },
+    {
+      "sequence": 20,
+      "model": "alibaba-qwen-plus",
+      "transport": "JSON",
+      "http": 503,
+      "outcome": "no_usable_response",
+      "settlements": 0,
+      "usd": "0.000000000000"
+    },
+    {
+      "sequence": 21,
+      "model": "alibaba-qwen-plus",
+      "transport": "JSON",
+      "http": 200,
+      "outcome": "valid",
+      "settlements": 1,
+      "usd": "0.000048864000"
+    },
+    {
+      "sequence": 22,
+      "model": "alibaba-qwen-plus",
+      "transport": "JSON",
+      "http": 503,
+      "outcome": "no_usable_response",
+      "settlements": 0,
+      "usd": "0.000000000000"
+    },
+    {
+      "sequence": 23,
+      "model": "alibaba-qwen-plus",
+      "transport": "JSON",
+      "http": 200,
+      "outcome": "valid",
+      "settlements": 1,
+      "usd": "0.000048864000"
+    },
+    {
+      "sequence": 24,
+      "model": "alibaba-qwen-plus",
+      "transport": "SSE",
+      "http": 200,
+      "outcome": "valid",
+      "settlements": 1,
+      "usd": "0.000067954000"
+    },
+    {
+      "sequence": 25,
+      "model": "alibaba-qwen-plus",
+      "transport": "SSE",
+      "http": 400,
+      "outcome": "invalid_tools",
+      "settlements": 0,
+      "usd": "0.000000000000"
+    },
+    {
+      "sequence": 26,
+      "model": "alibaba-qwen-plus",
+      "transport": "JSON",
+      "http": 200,
+      "outcome": "valid",
+      "settlements": 1,
+      "usd": "0.000048864000"
+    },
+    {
+      "sequence": 27,
+      "model": "alibaba-qwen-plus",
+      "transport": "SSE",
+      "http": 503,
+      "outcome": "no_usable_response",
+      "settlements": 0,
+      "usd": "0.000000000000"
+    },
+    {
+      "sequence": 28,
+      "model": "alibaba-qwen-plus",
+      "transport": "JSON",
+      "http": 200,
+      "outcome": "valid",
+      "settlements": 1,
+      "usd": "0.000048864000"
+    },
+    {
+      "sequence": 29,
+      "model": "alibaba-qwen-plus",
+      "transport": "SSE",
+      "http": 200,
+      "outcome": "valid",
+      "settlements": 1,
+      "usd": "0.000048864000"
+    },
+    {
+      "sequence": 30,
+      "model": "alibaba-qwen-plus",
+      "transport": "JSON",
+      "http": 200,
+      "outcome": "valid",
+      "settlements": 1,
+      "usd": "0.000062434000"
+    },
+    {
+      "sequence": 31,
+      "model": "alibaba-qwen-plus",
+      "transport": "JSON",
+      "http": 200,
+      "outcome": "recovered",
+      "settlements": 1,
+      "usd": "0.000062204000"
+    },
+    {
+      "sequence": 32,
+      "model": "alibaba-qwen-plus",
+      "transport": "SSE",
+      "http": 200,
+      "outcome": "recovered",
+      "settlements": 1,
+      "usd": "0.000062204000"
+    }
+  ],
+  "publisher": "Routara",
+  "endpoint": "https://api.routara.ai/v1/chat/completions",
+  "method": "Live requests from Singapore with one fixed model and no client retries. Trace windows linked by time, route, task and model. The gateway does not log the rejected payload or expose a shared ID on every event. A and B are distinct configured route groups. No claim about underlying hardware or model weights.",
+  "redaction": "The response field keeps only client-visible tool deltas, usage and finish fields. IDs are replaced or omitted. Each settlement has a separate alias. The streaming model label can differ from the route slug.",
+  "scope": "Two observed recoveries in a separate 32-request exploratory session. Prompts, schema constraints and models varied. The final pair used the same task. No production traffic manipulation or fault injection.",
+  "session": {
+    "requests": 32,
+    "http_200": 20,
+    "http_400": 1,
+    "http_402": 2,
+    "http_503": 9,
+    "incomplete_client_capture": 1,
+    "settlements": 20,
+    "distinct_settlement_ids": 20,
+    "settled_test_usd": "0.022250653500",
+    "recovered_examples": 2
+  },
+  "cases": {
+    "json": {
+      "request": {
+        "model": "alibaba-qwen-plus",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Choose a European city for a surprise weekend in spring. Use the weather tool exactly once to check it. Return just the tool call."
+          }
+        ],
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "weather",
+              "description": "Return the weather at the given city.",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "city": {
+                    "type": "string",
+                    "enum": [
+                      "Rome",
+                      "Madrid",
+                      "Paris",
+                      "Prague",
+                      "Florence",
+                      "Lisbon",
+                      "Oslo",
+                      "Berlin",
+                      "London",
+                      "Dublin",
+                      "Athens",
+                      "Vienna"
+                    ],
+                    "maxLength": 5
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "city"
+                ]
+              }
+            }
+          }
+        ],
+        "tool_choice": {
+          "type": "function",
+          "function": {
+            "name": "weather"
+          }
+        },
+        "parallel_tool_calls": false,
+        "stream": false,
+        "max_tokens": 512,
+        "temperature": 1.65
+      },
+      "response": [
+        {
+          "model": "alibaba-qwen-plus",
+          "object": "chat.completion",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "",
+                "tool_calls": [
+                  {
+                    "index": 0,
+                    "type": "function",
+                    "id": "call_example",
+                    "function": {
+                      "name": "weather",
+                      "arguments": "{\"city\": \"Rome\"}"
+                    }
+                  }
+                ]
+              },
+              "finish_reason": "tool_calls"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 243,
+            "completion_tokens": 11,
+            "total_tokens": 254
+          }
+        }
+      ],
+      "delivered": {
+        "city": "Rome"
+      },
+      "utc_start": "2026-12-27T23:01:51.533739+00:00",
+      "utc_end": "2026-12-27T23:01:55.678498+00:00",
+      "elapsed_ms": 4144,
+      "access_log_status": 200,
+      "access_log_requests": 1,
+      "client_retries": 0,
+      "hold_at": "2026-12-27T23:01:51.585050Z",
+      "rejection_at": "2026-12-27T23:01:52.831698Z",
+      "retry_logged_at": "2026-12-27T23:01:52.831741Z",
+      "reconcile_at": "2026-12-27T23:01:55.673846Z",
+      "settled_at": "2026-12-27T23:01:55.673139+00:00",
+      "primary": {
+        "group": "A",
+        "model_id": "alibaba-qwen-plus",
+        "http_status": 200,
+        "schema_rejected": true,
+        "output_committed": false,
+        "argument_value": null
+      },
+      "backup": {
+        "group": "B",
+        "model_id": "alibaba-qwen-plus",
+        "billed_model": "qwen-plus",
+        "function": "weather",
+        "tool_calls": 1,
+        "finish": "tool_calls",
+        "chunks": 1,
+        "sse_done": null,
+        "stream_errors": null
+      },
+      "settlement": {
+        "alias": "S1",
+        "cash_usd": "0.000062204000",
+        "wallet_delta_usd": "0.000062204000",
+        "holds": 1,
+        "new_records": 1,
+        "distinct_ids": 1,
+        "frozen_after_usd": "0",
+        "input_tokens": 243,
+        "output_tokens": 11
+      }
+    },
+    "sse": {
+      "request": {
+        "model": "alibaba-qwen-plus",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Choose a European city for a surprise weekend in spring. Use the weather tool exactly once to check it. Return just the tool call."
+          }
+        ],
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "weather",
+              "description": "Return the weather at the given city.",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "city": {
+                    "type": "string",
+                    "enum": [
+                      "Rome",
+                      "Madrid",
+                      "Paris",
+                      "Prague",
+                      "Florence",
+                      "Lisbon",
+                      "Oslo",
+                      "Berlin",
+                      "London",
+                      "Dublin",
+                      "Athens",
+                      "Vienna"
+                    ],
+                    "maxLength": 5
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "city"
+                ]
+              }
+            }
+          }
+        ],
+        "tool_choice": {
+          "type": "function",
+          "function": {
+            "name": "weather"
+          }
+        },
+        "parallel_tool_calls": false,
+        "stream": true,
+        "max_tokens": 512,
+        "temperature": 1.65,
+        "stream_options": {
+          "include_usage": true
+        }
+      },
+      "response": [
+        {
+          "model": "qwen-plus",
+          "object": "chat.completion.chunk",
+          "choices": [
+            {
+              "index": 0,
+              "delta": {
+                "role": "assistant",
+                "content": null,
+                "tool_calls": [
+                  {
+                    "index": 0,
+                    "type": "function",
+                    "id": "call_example",
+                    "function": {
+                      "name": "weather",
+                      "arguments": ""
+                    }
+                  }
+                ]
+              },
+              "finish_reason": null
+            }
+          ]
+        },
+        {
+          "model": "qwen-plus",
+          "object": "chat.completion.chunk",
+          "choices": [
+            {
+              "index": 0,
+              "delta": {
+                "content": null,
+                "tool_calls": [
+                  {
+                    "index": 0,
+                    "type": "function",
+                    "function": {
+                      "arguments": "{\""
+                    }
+                  }
+                ]
+              },
+              "finish_reason": null
+            }
+          ]
+        },
+        {
+          "model": "qwen-plus",
+          "object": "chat.completion.chunk",
+          "choices": [
+            {
+              "index": 0,
+              "delta": {
+                "content": null,
+                "tool_calls": [
+                  {
+                    "index": 0,
+                    "type": "function",
+                    "function": {
+                      "arguments": "city\": \""
+                    }
+                  }
+                ]
+              },
+              "finish_reason": null
+            }
+          ]
+        },
+        {
+          "model": "qwen-plus",
+          "object": "chat.completion.chunk",
+          "choices": [
+            {
+              "index": 0,
+              "delta": {
+                "content": null,
+                "tool_calls": [
+                  {
+                    "index": 0,
+                    "type": "function",
+                    "function": {
+                      "arguments": "R"
+                    }
+                  }
+                ]
+              },
+              "finish_reason": null
+            }
+          ]
+        },
+        {
+          "model": "qwen-plus",
+          "object": "chat.completion.chunk",
+          "choices": [
+            {
+              "index": 0,
+              "delta": {
+                "content": null,
+                "tool_calls": [
+                  {
+                    "index": 0,
+                    "type": "function",
+                    "function": {
+                      "arguments": "ome\"}"
+                    }
+                  }
+                ]
+              },
+              "finish_reason": null
+            }
+          ]
+        },
+        {
+          "model": "qwen-plus",
+          "object": "chat.completion.chunk",
+          "choices": [
+            {
+              "index": 0,
+              "delta": {
+                "content": null,
+                "tool_calls": [
+                  {
+                    "index": 0,
+                    "type": "function",
+                    "function": {
+                      "arguments": ""
+                    }
+                  }
+                ]
+              },
+              "finish_reason": null
+            }
+          ]
+        },
+        {
+          "model": "qwen-plus",
+          "object": "chat.completion.chunk",
+          "choices": [
+            {
+              "index": 0,
+              "delta": {},
+              "finish_reason": "tool_calls"
+            }
+          ]
+        },
+        {
+          "model": "qwen-plus",
+          "object": "chat.completion.chunk",
+          "choices": [],
+          "usage": {
+            "prompt_tokens": 243,
+            "completion_tokens": 11,
+            "total_tokens": 254
+          }
+        }
+      ],
+      "delivered": {
+        "city": "Rome"
+      },
+      "utc_start": "2026-12-27T23:02:11.395765+00:00",
+      "utc_end": "2026-12-27T23:02:14.267136+00:00",
+      "elapsed_ms": 2871,
+      "access_log_status": 200,
+      "access_log_requests": 1,
+      "client_retries": 0,
+      "hold_at": "2026-12-27T23:02:11.440293Z",
+      "rejection_at": "2026-12-27T23:02:12.616216Z",
+      "retry_logged_at": "2026-12-27T23:02:12.616294Z",
+      "reconcile_at": "2026-12-27T23:02:14.264468Z",
+      "settled_at": "2026-12-27T23:02:14.264243+00:00",
+      "primary": {
+        "group": "A",
+        "model_id": "alibaba-qwen-plus",
+        "http_status": 200,
+        "schema_rejected": true,
+        "output_committed": false,
+        "argument_value": null
+      },
+      "backup": {
+        "group": "B",
+        "model_id": "alibaba-qwen-plus",
+        "billed_model": "qwen-plus",
+        "function": "weather",
+        "tool_calls": 1,
+        "finish": "tool_calls",
+        "chunks": 8,
+        "sse_done": true,
+        "stream_errors": 0
+      },
+      "settlement": {
+        "alias": "S2",
+        "cash_usd": "0.000062204000",
+        "wallet_delta_usd": "0.000062204000",
+        "holds": 1,
+        "new_records": 1,
+        "distinct_ids": 1,
+        "frozen_after_usd": "0",
+        "input_tokens": 243,
+        "output_tokens": 11
+      }
+    }
+  }
+}
