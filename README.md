@@ -1,5 +1,11 @@
 # What answered after a 503?
 
+## Compare the cost of an accepted result
+
+Try the [offline calculator](docs/) with two synthetic batches. Count each logical request once and include the settled costs of all attempts. Change the number of accepted results to see when the smaller bill buys a more expensive answer. The calculator sends no data and needs no API key.
+
+Run `node docs/test.mjs` to check the math. To open the interactive page, run `python -m http.server 8000 --bind 127.0.0.1 --directory docs` from the repository and visit http://127.0.0.1:8000/ . [Five gateway policies and their documentation](https://routara.ai/guides/compare-llm-gateways?utm_source=github&utm_medium=repository&utm_campaign=failover_evidence_1227#controls).
+
 [中文说明](README.zh-CN.md) · [Run the offline lab in Colab](https://colab.research.google.com/github/36412749-collab/routara-openai-failover/blob/main/lab.ipynb) · [Routara field notes](https://routara.ai/guides/openai-sdk-provider-failover?utm_source=github&utm_medium=repository&utm_campaign=failover_lab)
 
 A two-request experiment with the OpenAI Python SDK and Routara. When a primary model has no eligible route, the optional `X-Fallback-Models` header can allow a different model to answer. This lab checks the response headers, the model in the body and a short text assertion. It stops when the evidence is ambiguous.

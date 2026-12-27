@@ -1,5 +1,9 @@
 # 收到 503 后，究竟是哪个模型回答了请求？
 
+## 成功一次的实际成本
+
+[本地计算器和测试](docs/)可以比较两种故障切换策略下每份可用回答的费用。示例用虚构批次演算。运行 `node docs/test.mjs` 验证边界条件，或在仓库目录运行 `python -m http.server 8000 --bind 127.0.0.1 --directory docs` 后打开 http://127.0.0.1:8000/ 。页面在本机计算，无须密钥。[五种网关切换策略与资料来源](https://routara.ai/guides/compare-llm-gateways?utm_source=github&utm_medium=repository&utm_campaign=failover_evidence_1227#controls)。
+
 这是 Routara 团队公开的 OpenAI Python SDK 对照实验。我们固定请求体，关闭 SDK 自动重试，只改变是否提供备用模型。测试脚本同时核对状态码、响应头、正文模型名和预期文本。
 
 [英文说明](README.md) · [在 Colab 运行离线实验](https://colab.research.google.com/github/36412749-collab/routara-openai-failover/blob/main/lab.ipynb) · [官网实测记录](https://routara.ai/guides/openai-sdk-provider-failover?utm_source=github&utm_medium=repository&utm_campaign=failover_lab)
