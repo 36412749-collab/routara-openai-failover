@@ -40,3 +40,5 @@ Run `python evidence_cases.py` for a JSON list of expected and observed classifi
 These synthetic cases test the evidence checker, not a live gateway. A duplicate settlement row alone does not prove a double charge. Confirm the ledger and the provider identities before drawing a conclusion. For separate observations from Routara, see the [English lab notes](PROVIDER-TRACE.md).
 
 Published by the Routara team.
+
+[为什么只调用了一次函数，却看到两条 HTTP 请求？](SDK-RETRY.md) 用本地模拟接口排除 SDK 自动重试。

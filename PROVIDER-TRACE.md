@@ -48,3 +48,5 @@ Disable client retries, choose an exact model and omit alternative model IDs. In
 [OpenAI Python example and the two experiments](https://routara.ai/guides/openai-sdk-provider-failover?utm_source=github&utm_medium=repository&utm_campaign=provider_trace#provider-trace) · [Compare provider controls](https://routara.ai/guides/compare-llm-gateways?utm_source=github&utm_medium=repository&utm_campaign=provider_trace)
 
 Published by the Routara project. This lab is free and offline. Hosted API requests may incur charges.
+
+[Try the SDK retry control](SDK-RETRY.md) to reproduce a successful answer after a 503 without any gateway or provider switch.
