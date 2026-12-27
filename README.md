@@ -10,7 +10,9 @@
 
 In a controlled replay, the weather tool allowed only Oslo. The first route returned Lima. Routara tried the backup and returned Oslo. If both simulated routes returned Lima, the gateway returned 503 without queueing a charge. This does not establish how often a live provider switch succeeds.
 
-In a separate [live billing test](tool-failover/README.md#what-did-the-live-api-charge), two invalid definitions returned 400 and six unsatisfiable schemas returned 503. We saw zero charges for those eight requests. Six valid calls each settled once. Run `python tool-failover/verify_retest.py` to check the [saved records](tool-failover/retest.json) offline. The checker cannot inspect the private ledger.
+In [six live negative controls](tool-failover/README.md#can-an-http-200-trigger-a-retry-on-the-same-model), two different routes per request returned HTTP 200. Both replies violated the tool schema. The requested model stayed fixed, the client received 503 and no charge settled. [Check each route pair offline](tool-failover/verify_routes.py).
+
+The [live billing test](tool-failover/README.md#what-did-the-live-api-charge) covered 14 requests in total. Two invalid definitions returned 400 and six unsatisfiable schemas returned 503. We saw zero charges for those eight requests. Six valid calls each settled once. Run `python tool-failover/verify_retest.py` to check the [saved records](tool-failover/retest.json) offline. The checker cannot inspect the private ledger.
 
 For a [fixed-model provider switch](https://routara.ai/guides/openai-sdk-provider-failover#provider-trace), set an exact model ID and omit `X-Fallback-Models`. A successful response alone cannot prove that the provider changed.
 

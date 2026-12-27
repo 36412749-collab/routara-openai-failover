@@ -49,6 +49,31 @@ python verify_retest.py
 
 The checker reads the snapshot. It cannot independently verify the private ledger or reproduce a live response. We made one request per live combination and executed no weather lookups. A schema accepting any string would let Lima pass. An application still needs to compare the proposed action with what the user asked for.
 
+## Can an HTTP 200 trigger a retry on the same model?
+
+Yes, in six live Routara tests. The first route returned HTTP 200 with tool arguments that failed the declared JSON Schema. Before sending a tool call to the client, Routara tried a different upstream route with the same requested model ID. The second response also failed validation. Each client received HTTP 503 and incurred zero charges.
+
+We deliberately required a city while allowing zero properties. That makes success impossible. These are six of the 14 requests above. They show when a second route was tried and how the gateway settled the request. The successful Lima-to-Oslo recovery used simulated upstreams.
+
+We matched nonoverlapping requests from one internal test account to gateway events and billing by timestamp, attempt order and model. Each client window contained two schema rejections and two distinct route IDs. The letters below mask those IDs. No common request ID appeared in every log. Readers can check the published records for consistency, but cannot authenticate the upstream identities or private ledger.
+
+| Requested model | Mode | Routes | Upstream HTTP | Client HTTP | New charges |
+| --- | --- | --- | --- | --- | --- |
+| google-gemini-3-5-flash | JSON | A → B | 200 → 200 | 503 | 0 |
+| google-gemini-3-5-flash | SSE | A → B | 200 → 200 | 503 | 0 |
+| openai-gpt-5-4-mini | JSON | C → D | 200 → 200 | 503 | 0 |
+| openai-gpt-5-4-mini | SSE | C → D | 200 → 200 | 503 | 0 |
+| anthropic-claude-sonnet-4-6 | JSON | E → F | 200 → 200 | 503 | 0 |
+| anthropic-claude-sonnet-4-6 | SSE | E → F | 200 → 200 | 503 | 0 |
+
+[Read the route timings](rejected_routes.json) and [check them against the live test](verify_routes.py) with Python 3.11 or later. Keep both JSON files and the checker together. No key or network connection is needed.
+
+~~~sh
+python verify_routes.py
+~~~
+
+For your own staging test, keep the schema satisfiable. Have A return a disallowed value and B return an allowed value. Check the original model ID, whether the client received only B’s call and whether exactly one settlement was recorded. Keep real tools disconnected.
+
 ## Original comparison · before the Routara change
 
 The [original version](https://github.com/36412749-collab/routara-openai-failover/tree/aea23b4fd05734d2eb7a617625ce94dfd69939ea/tool-failover) remains available. We kept the LiteLLM and Portkey configurations and their results unchanged. These findings apply to the configurations below.
