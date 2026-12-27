@@ -6,6 +6,14 @@
 
 [Check 16 synthetic traces](EVIDENCE-CASES.zh-CN.md#how-to-read-the-16-cases) · Run `python evidence_cases.py` offline to see when a 200 response still leaves the route unproven.
 
+## What if HTTP 200 contains invalid tool arguments?
+
+In a controlled replay, the weather tool allowed only Oslo. The first route returned Lima. Routara tried the backup and returned Oslo. If both simulated routes returned Lima, the gateway returned 503 without queueing a charge. This does not establish how often a live provider switch succeeds.
+
+In a separate [live billing test](tool-failover/README.md#what-did-the-live-api-charge), two invalid definitions returned 400 and six unsatisfiable schemas returned 503. We saw zero charges for those eight requests. Six valid calls each settled once. Run `python tool-failover/verify_retest.py` to check the [saved records](tool-failover/retest.json) offline. The checker cannot inspect the private ledger.
+
+For a [fixed-model provider switch](https://routara.ai/guides/openai-sdk-provider-failover#provider-trace), set an exact model ID and omit `X-Fallback-Models`. A successful response alone cannot prove that the provider changed.
+
 ## Compare the cost of an accepted result
 
 Try the [offline calculator](docs/) with two synthetic batches. Count each logical request once and include the settled costs of all attempts. Change the number of accepted results to see when the smaller bill buys a more expensive answer. The calculator sends no data and needs no API key.
