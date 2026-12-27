@@ -1,5 +1,7 @@
 # What answered after a 503?
 
+[Check 16 synthetic traces](EVIDENCE-CASES.zh-CN.md#how-to-read-the-16-cases) · Run `python evidence_cases.py` offline to see when a 200 response still leaves the route unproven.
+
 ## Compare the cost of an accepted result
 
 Try the [offline calculator](docs/) with two synthetic batches. Count each logical request once and include the settled costs of all attempts. Change the number of accepted results to see when the smaller bill buys a more expensive answer. The calculator sends no data and needs no API key.
