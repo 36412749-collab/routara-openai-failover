@@ -8,6 +8,8 @@
 
 ## What if HTTP 200 contains invalid tool arguments?
 
+[GPT-5.4 mini, Claude Sonnet 4.6 and Gemini 3.5 Flash](tool-failover/README.md#gpt-claude-and-gemini) · Six live recoveries across JSON and SSE, plus nine two-route failures without a charge. [All 29 requests](tool-failover/three-models.json) · [Offline verifier](tool-failover/verify_three.py).
+
 [Live recovery, 28 December](tool-failover/README.md#live-recovery) · One client POST per test, a rejected HTTP 200 on the first route, a valid tool call on the second and one settlement each for JSON and SSE. [Check the saved results](tool-failover/verify_recovery.py) or [replay the final client response with Langfuse and MLflow](tool-failover/README.md#client-tracing).
 
 In a controlled replay, the weather tool allowed only Oslo. The first route returned Lima. Routara tried the backup and returned Oslo. If both simulated routes returned Lima, the gateway returned 503 without queueing a charge. This does not establish how often a live provider switch succeeds.

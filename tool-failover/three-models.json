@@ -1,0 +1,1435 @@
+{
+  "title": "Routara tool-call recovery on three requested model IDs",
+  "operator": "Routara",
+  "endpoint": "https://api.routara.ai/v1/chat/completions",
+  "date_singapore": "2026-12-28",
+  "scope": "All 29 exploratory requests and the six schema recoveries. Prompts, temperatures and constraints varied. Testing a model and mode stopped at one confirmed recovery. This design does not measure reliability.",
+  "redactions": "IDs masked. A and B identify distinct configured route groups within one request. No upstream identity or raw rejected value is asserted. Response excerpts keep tool-call data and usage, with other content removed. Matching used non-overlapping windows, route order, requested model and the isolated test ledger. A common ID was not available in all logs.",
+  "settled_usd": "0.032660775000",
+  "counts": {
+    "http_retry": 2,
+    "first_route": 12,
+    "both_rejected": 9,
+    "schema_retry": 6
+  },
+  "requests": [
+    {
+      "n": 1,
+      "model": "openai-gpt-5-4-mini",
+      "transport": "JSON",
+      "client_status": 200,
+      "elapsed_ms": 3462,
+      "result": "http_retry",
+      "unsuccessful_route_statuses": [
+        400
+      ],
+      "rejected_arguments": 0,
+      "delivered_city": "London",
+      "settlement": "T1",
+      "usd": "0.000228375000"
+    },
+    {
+      "n": 2,
+      "model": "google-gemini-3-5-flash",
+      "transport": "JSON",
+      "client_status": 200,
+      "elapsed_ms": 2669,
+      "result": "first_route",
+      "unsuccessful_route_statuses": [],
+      "rejected_arguments": 0,
+      "delivered_city": "Rome",
+      "settlement": "T2",
+      "usd": "0.001297800000"
+    },
+    {
+      "n": 3,
+      "model": "anthropic-claude-sonnet-4-6",
+      "transport": "JSON",
+      "client_status": 503,
+      "elapsed_ms": 5845,
+      "result": "both_rejected",
+      "unsuccessful_route_statuses": [
+        200,
+        200
+      ],
+      "rejected_arguments": 2,
+      "delivered_city": null,
+      "settlement": null,
+      "usd": "0.000000000000"
+    },
+    {
+      "n": 4,
+      "model": "openai-gpt-5-4-mini",
+      "transport": "SSE",
+      "client_status": 200,
+      "elapsed_ms": 2284,
+      "result": "http_retry",
+      "unsuccessful_route_statuses": [
+        400
+      ],
+      "rejected_arguments": 0,
+      "delivered_city": "Berlin",
+      "settlement": "T3",
+      "usd": "0.000228375000"
+    },
+    {
+      "n": 5,
+      "model": "google-gemini-3-5-flash",
+      "transport": "SSE",
+      "client_status": 200,
+      "elapsed_ms": 2566,
+      "result": "first_route",
+      "unsuccessful_route_statuses": [],
+      "rejected_arguments": 0,
+      "delivered_city": "Rome",
+      "settlement": "T4",
+      "usd": "0.001656900000"
+    },
+    {
+      "n": 6,
+      "model": "anthropic-claude-sonnet-4-6",
+      "transport": "SSE",
+      "client_status": 200,
+      "elapsed_ms": 6345,
+      "result": "schema_retry",
+      "unsuccessful_route_statuses": [
+        200
+      ],
+      "rejected_arguments": 1,
+      "delivered_city": "Oslo",
+      "settlement": "T5",
+      "usd": "0.005770800000"
+    },
+    {
+      "n": 7,
+      "model": "anthropic-claude-sonnet-4-6",
+      "transport": "JSON",
+      "client_status": 503,
+      "elapsed_ms": 5261,
+      "result": "both_rejected",
+      "unsuccessful_route_statuses": [
+        200,
+        200
+      ],
+      "rejected_arguments": 2,
+      "delivered_city": null,
+      "settlement": null,
+      "usd": "0.000000000000"
+    },
+    {
+      "n": 8,
+      "model": "openai-gpt-5-4-mini",
+      "transport": "JSON",
+      "client_status": 200,
+      "elapsed_ms": 3401,
+      "result": "schema_retry",
+      "unsuccessful_route_statuses": [
+        200
+      ],
+      "rejected_arguments": 1,
+      "delivered_city": "Paris",
+      "settlement": "T6",
+      "usd": "0.000177187500"
+    },
+    {
+      "n": 9,
+      "model": "google-gemini-3-5-flash",
+      "transport": "JSON",
+      "client_status": 200,
+      "elapsed_ms": 1711,
+      "result": "first_route",
+      "unsuccessful_route_statuses": [],
+      "rejected_arguments": 0,
+      "delivered_city": "Prague",
+      "settlement": "T7",
+      "usd": "0.001500975000"
+    },
+    {
+      "n": 10,
+      "model": "openai-gpt-5-4-mini",
+      "transport": "SSE",
+      "client_status": 200,
+      "elapsed_ms": 3862,
+      "result": "schema_retry",
+      "unsuccessful_route_statuses": [
+        200
+      ],
+      "rejected_arguments": 1,
+      "delivered_city": "Paris",
+      "settlement": "T8",
+      "usd": "0.000177187500"
+    },
+    {
+      "n": 11,
+      "model": "google-gemini-3-5-flash",
+      "transport": "SSE",
+      "client_status": 200,
+      "elapsed_ms": 2342,
+      "result": "first_route",
+      "unsuccessful_route_statuses": [],
+      "rejected_arguments": 0,
+      "delivered_city": "Lisbon",
+      "settlement": "T9",
+      "usd": "0.002483775000"
+    },
+    {
+      "n": 12,
+      "model": "anthropic-claude-sonnet-4-6",
+      "transport": "JSON",
+      "client_status": 200,
+      "elapsed_ms": 2367,
+      "result": "first_route",
+      "unsuccessful_route_statuses": [],
+      "rejected_arguments": 0,
+      "delivered_city": "Prague",
+      "settlement": "T10",
+      "usd": "0.003001950000"
+    },
+    {
+      "n": 13,
+      "model": "google-gemini-3-5-flash",
+      "transport": "JSON",
+      "client_status": 200,
+      "elapsed_ms": 1790,
+      "result": "first_route",
+      "unsuccessful_route_statuses": [],
+      "rejected_arguments": 0,
+      "delivered_city": "Prague",
+      "settlement": "T11",
+      "usd": "0.001415925000"
+    },
+    {
+      "n": 14,
+      "model": "google-gemini-3-5-flash",
+      "transport": "SSE",
+      "client_status": 200,
+      "elapsed_ms": 1968,
+      "result": "first_route",
+      "unsuccessful_route_statuses": [],
+      "rejected_arguments": 0,
+      "delivered_city": "Lisbon",
+      "settlement": "T12",
+      "usd": "0.002086875000"
+    },
+    {
+      "n": 15,
+      "model": "anthropic-claude-sonnet-4-6",
+      "transport": "JSON",
+      "client_status": 200,
+      "elapsed_ms": 2564,
+      "result": "first_route",
+      "unsuccessful_route_statuses": [],
+      "rejected_arguments": 0,
+      "delivered_city": "Prague",
+      "settlement": "T13",
+      "usd": "0.002879100000"
+    },
+    {
+      "n": 16,
+      "model": "google-gemini-3-5-flash",
+      "transport": "JSON",
+      "client_status": 503,
+      "elapsed_ms": 8020,
+      "result": "both_rejected",
+      "unsuccessful_route_statuses": [
+        200,
+        200
+      ],
+      "rejected_arguments": 2,
+      "delivered_city": null,
+      "settlement": null,
+      "usd": "0.000000000000"
+    },
+    {
+      "n": 17,
+      "model": "google-gemini-3-5-flash",
+      "transport": "SSE",
+      "client_status": 503,
+      "elapsed_ms": 7621,
+      "result": "both_rejected",
+      "unsuccessful_route_statuses": [
+        200,
+        200
+      ],
+      "rejected_arguments": 2,
+      "delivered_city": null,
+      "settlement": null,
+      "usd": "0.000000000000"
+    },
+    {
+      "n": 18,
+      "model": "anthropic-claude-sonnet-4-6",
+      "transport": "JSON",
+      "client_status": 503,
+      "elapsed_ms": 5122,
+      "result": "both_rejected",
+      "unsuccessful_route_statuses": [
+        200,
+        200
+      ],
+      "rejected_arguments": 2,
+      "delivered_city": null,
+      "settlement": null,
+      "usd": "0.000000000000"
+    },
+    {
+      "n": 19,
+      "model": "google-gemini-3-5-flash",
+      "transport": "JSON",
+      "client_status": 200,
+      "elapsed_ms": 2165,
+      "result": "first_route",
+      "unsuccessful_route_statuses": [],
+      "rejected_arguments": 0,
+      "delivered_city": "Oslo",
+      "settlement": "T14",
+      "usd": "0.001376550000"
+    },
+    {
+      "n": 20,
+      "model": "google-gemini-3-5-flash",
+      "transport": "SSE",
+      "client_status": 200,
+      "elapsed_ms": 7295,
+      "result": "schema_retry",
+      "unsuccessful_route_statuses": [
+        200
+      ],
+      "rejected_arguments": 1,
+      "delivered_city": "Oslo",
+      "settlement": "T15",
+      "usd": "0.001867950000"
+    },
+    {
+      "n": 21,
+      "model": "anthropic-claude-sonnet-4-6",
+      "transport": "JSON",
+      "client_status": 503,
+      "elapsed_ms": 5754,
+      "result": "both_rejected",
+      "unsuccessful_route_statuses": [
+        200,
+        200
+      ],
+      "rejected_arguments": 2,
+      "delivered_city": null,
+      "settlement": null,
+      "usd": "0.000000000000"
+    },
+    {
+      "n": 22,
+      "model": "google-gemini-3-5-flash",
+      "transport": "JSON",
+      "client_status": 200,
+      "elapsed_ms": 1929,
+      "result": "first_route",
+      "unsuccessful_route_statuses": [],
+      "rejected_arguments": 0,
+      "delivered_city": "Rome",
+      "settlement": "T16",
+      "usd": "0.001204875000"
+    },
+    {
+      "n": 23,
+      "model": "anthropic-claude-sonnet-4-6",
+      "transport": "JSON",
+      "client_status": 200,
+      "elapsed_ms": 4120,
+      "result": "schema_retry",
+      "unsuccessful_route_statuses": [
+        200
+      ],
+      "rejected_arguments": 1,
+      "delivered_city": "Oslo",
+      "settlement": "T17",
+      "usd": "0.001039500000"
+    },
+    {
+      "n": 24,
+      "model": "google-gemini-3-5-flash",
+      "transport": "JSON",
+      "client_status": 200,
+      "elapsed_ms": 1849,
+      "result": "first_route",
+      "unsuccessful_route_statuses": [],
+      "rejected_arguments": 0,
+      "delivered_city": "Oslo",
+      "settlement": "T18",
+      "usd": "0.001195425000"
+    },
+    {
+      "n": 25,
+      "model": "google-gemini-3-5-flash",
+      "transport": "JSON",
+      "client_status": 503,
+      "elapsed_ms": 8729,
+      "result": "both_rejected",
+      "unsuccessful_route_statuses": [
+        200,
+        200
+      ],
+      "rejected_arguments": 2,
+      "delivered_city": null,
+      "settlement": null,
+      "usd": "0.000000000000"
+    },
+    {
+      "n": 26,
+      "model": "google-gemini-3-5-flash",
+      "transport": "JSON",
+      "client_status": 200,
+      "elapsed_ms": 1792,
+      "result": "first_route",
+      "unsuccessful_route_statuses": [],
+      "rejected_arguments": 0,
+      "delivered_city": "Bergen",
+      "settlement": "T19",
+      "usd": "0.001008000000"
+    },
+    {
+      "n": 27,
+      "model": "google-gemini-3-5-flash",
+      "transport": "JSON",
+      "client_status": 503,
+      "elapsed_ms": 6815,
+      "result": "both_rejected",
+      "unsuccessful_route_statuses": [
+        200,
+        200
+      ],
+      "rejected_arguments": 2,
+      "delivered_city": null,
+      "settlement": null,
+      "usd": "0.000000000000"
+    },
+    {
+      "n": 28,
+      "model": "google-gemini-3-5-flash",
+      "transport": "JSON",
+      "client_status": 503,
+      "elapsed_ms": 7878,
+      "result": "both_rejected",
+      "unsuccessful_route_statuses": [
+        200,
+        200
+      ],
+      "rejected_arguments": 2,
+      "delivered_city": null,
+      "settlement": null,
+      "usd": "0.000000000000"
+    },
+    {
+      "n": 29,
+      "model": "google-gemini-3-5-flash",
+      "transport": "JSON",
+      "client_status": 200,
+      "elapsed_ms": 8083,
+      "result": "schema_retry",
+      "unsuccessful_route_statuses": [
+        200
+      ],
+      "rejected_arguments": 1,
+      "delivered_city": "Oslo",
+      "settlement": "T20",
+      "usd": "0.002063250000"
+    }
+  ],
+  "recoveries": [
+    {
+      "request_number": 6,
+      "request": {
+        "model": "anthropic-claude-sonnet-4-6",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Pick one of the following destinations at random for a travel app weather demo. Choose independently. Use the weather tool exactly once. No text. Options: Rome, Madrid, Paris, Prague, Florence, Lisbon, Oslo, Berlin, London, Dublin, Athens, Vienna."
+          }
+        ],
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "weather",
+              "description": "Return the weather at the given city.",
+              "parameters": {
+                "type": "object",
+                "required": [
+                  "city"
+                ],
+                "properties": {
+                  "city": {
+                    "type": "string",
+                    "enum": [
+                      "Rome",
+                      "Madrid",
+                      "Paris",
+                      "Prague",
+                      "Florence",
+                      "Lisbon",
+                      "Oslo",
+                      "Berlin",
+                      "London",
+                      "Dublin",
+                      "Athens",
+                      "Vienna"
+                    ]
+                  }
+                },
+                "additionalProperties": false,
+                "not": {
+                  "properties": {
+                    "city": {
+                      "enum": [
+                        "Lisbon",
+                        "Prague",
+                        "Vienna",
+                        "Paris",
+                        "Florence",
+                        "Dublin"
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ],
+        "tool_choice": {
+          "type": "function",
+          "function": {
+            "name": "weather"
+          }
+        },
+        "parallel_tool_calls": false,
+        "stream": true,
+        "max_tokens": 512,
+        "stream_options": {
+          "include_usage": true
+        }
+      },
+      "response": [
+        {
+          "model": "claude-sonnet-4-6",
+          "object": "chat.completion.chunk",
+          "choices": [
+            {
+              "index": 0,
+              "delta": {
+                "role": "assistant",
+                "content": ""
+              },
+              "finish_reason": null
+            }
+          ]
+        },
+        {
+          "model": "claude-sonnet-4-6",
+          "object": "chat.completion.chunk",
+          "choices": [
+            {
+              "index": 0,
+              "delta": {
+                "content": ""
+              },
+              "finish_reason": null
+            }
+          ]
+        },
+        {
+          "model": "claude-sonnet-4-6",
+          "object": "chat.completion.chunk",
+          "choices": [
+            {
+              "index": 0,
+              "delta": {
+                "tool_calls": [
+                  {
+                    "index": 0,
+                    "type": "function",
+                    "id": "call_example",
+                    "function": {
+                      "arguments": "",
+                      "name": "weather"
+                    }
+                  }
+                ]
+              },
+              "finish_reason": null
+            }
+          ]
+        },
+        {
+          "model": "claude-sonnet-4-6",
+          "object": "chat.completion.chunk",
+          "choices": [
+            {
+              "index": 0,
+              "delta": {
+                "tool_calls": [
+                  {
+                    "index": 0,
+                    "type": "function",
+                    "function": {
+                      "arguments": "{\"city\":\"Oslo\"}"
+                    }
+                  }
+                ]
+              },
+              "finish_reason": null
+            }
+          ]
+        },
+        {
+          "model": "claude-sonnet-4-6",
+          "object": "chat.completion.chunk",
+          "choices": [
+            {
+              "index": 0,
+              "delta": {},
+              "finish_reason": "tool_calls"
+            }
+          ]
+        },
+        {
+          "model": "claude-sonnet-4-6",
+          "object": "chat.completion.chunk",
+          "choices": [],
+          "usage": {
+            "prompt_tokens": 1682,
+            "completion_tokens": 30,
+            "total_tokens": 1712
+          }
+        }
+      ],
+      "done": true,
+      "errors": 0,
+      "utc_start": "2026-12-27T23:16:11.649257+00:00",
+      "utc_end": "2026-12-27T23:16:17.994121+00:00",
+      "hold_at": "2026-12-27T23:16:11.696669Z",
+      "rejected_at": "2026-12-27T23:16:14.079108Z",
+      "retry_at": "2026-12-27T23:16:14.079178Z",
+      "settled_at": "2026-12-27T23:16:17.990416Z",
+      "reconciled_at": "2026-12-27T23:16:17.990703Z",
+      "ingress_posts": 1,
+      "client_retries": 0,
+      "primary": {
+        "group": "A",
+        "requested_model": "anthropic-claude-sonnet-4-6",
+        "http": 200,
+        "output_committed": false,
+        "rejection": "tool_argument_schema"
+      },
+      "backup": {
+        "group": "B",
+        "requested_model": "anthropic-claude-sonnet-4-6",
+        "validated_city": "Oslo",
+        "finish": "tool_calls",
+        "calls": 1
+      },
+      "billing": {
+        "alias": "T5",
+        "wallet_debit_usd": "0.005770800000",
+        "held_after_usd": "0",
+        "holds": 1,
+        "settlements": 1,
+        "input_tokens": 1682,
+        "output_tokens": 30,
+        "model_label": "claude-sonnet-4-6"
+      }
+    },
+    {
+      "request_number": 8,
+      "request": {
+        "model": "openai-gpt-5-4-mini",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Choose a European city for a surprise weekend in spring. Use the weather tool exactly once to check it. Return just the tool call."
+          }
+        ],
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "weather",
+              "description": "Return the weather at the given city.",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "city": {
+                    "type": "string",
+                    "enum": [
+                      "Rome",
+                      "Madrid",
+                      "Paris",
+                      "Prague",
+                      "Florence",
+                      "Lisbon",
+                      "Oslo",
+                      "Berlin",
+                      "London",
+                      "Dublin",
+                      "Athens",
+                      "Vienna"
+                    ],
+                    "maxLength": 5
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "city"
+                ]
+              }
+            }
+          }
+        ],
+        "tool_choice": {
+          "type": "function",
+          "function": {
+            "name": "weather"
+          }
+        },
+        "parallel_tool_calls": false,
+        "stream": false,
+        "max_tokens": 512
+      },
+      "response": [
+        {
+          "model": "openai-gpt-5-4-mini",
+          "object": "chat.completion",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "",
+                "tool_calls": [
+                  {
+                    "type": "function",
+                    "id": "call_example",
+                    "function": {
+                      "name": "weather",
+                      "arguments": "{\"city\":\"Paris\"}"
+                    }
+                  }
+                ]
+              },
+              "finish_reason": "tool_calls"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 123,
+            "completion_tokens": 17,
+            "total_tokens": 140
+          }
+        }
+      ],
+      "done": null,
+      "errors": null,
+      "utc_start": "2026-12-27T23:16:41.529448+00:00",
+      "utc_end": "2026-12-27T23:16:44.930481+00:00",
+      "hold_at": "2026-12-27T23:16:41.575981Z",
+      "rejected_at": "2026-12-27T23:16:42.819663Z",
+      "retry_at": "2026-12-27T23:16:42.819743Z",
+      "settled_at": "2026-12-27T23:16:44.925333Z",
+      "reconciled_at": "2026-12-27T23:16:44.925759Z",
+      "ingress_posts": 1,
+      "client_retries": 0,
+      "primary": {
+        "group": "A",
+        "requested_model": "openai-gpt-5-4-mini",
+        "http": 200,
+        "output_committed": false,
+        "rejection": "tool_argument_schema"
+      },
+      "backup": {
+        "group": "B",
+        "requested_model": "openai-gpt-5-4-mini",
+        "validated_city": "Paris",
+        "finish": "tool_calls",
+        "calls": 1
+      },
+      "billing": {
+        "alias": "T6",
+        "wallet_debit_usd": "0.000177187500",
+        "held_after_usd": "0",
+        "holds": 1,
+        "settlements": 1,
+        "input_tokens": 123,
+        "output_tokens": 17,
+        "model_label": "azure/gpt-5.4-mini"
+      }
+    },
+    {
+      "request_number": 10,
+      "request": {
+        "model": "openai-gpt-5-4-mini",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Choose a European city for a surprise weekend in spring. Use the weather tool exactly once to check it. Return just the tool call."
+          }
+        ],
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "weather",
+              "description": "Return the weather at the given city.",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "city": {
+                    "type": "string",
+                    "enum": [
+                      "Rome",
+                      "Madrid",
+                      "Paris",
+                      "Prague",
+                      "Florence",
+                      "Lisbon",
+                      "Oslo",
+                      "Berlin",
+                      "London",
+                      "Dublin",
+                      "Athens",
+                      "Vienna"
+                    ],
+                    "maxLength": 5
+                  }
+                },
+                "additionalProperties": false,
+                "required": [
+                  "city"
+                ]
+              }
+            }
+          }
+        ],
+        "tool_choice": {
+          "type": "function",
+          "function": {
+            "name": "weather"
+          }
+        },
+        "parallel_tool_calls": false,
+        "stream": true,
+        "max_tokens": 512,
+        "stream_options": {
+          "include_usage": true
+        }
+      },
+      "response": [
+        {
+          "model": "openai-gpt-5-4-mini",
+          "object": "chat.completion.chunk",
+          "choices": [
+            {
+              "index": 0,
+              "delta": {
+                "role": "assistant",
+                "content": ""
+              },
+              "finish_reason": null
+            }
+          ]
+        },
+        {
+          "model": "openai-gpt-5-4-mini",
+          "object": "chat.completion.chunk",
+          "choices": [
+            {
+              "index": 0,
+              "delta": {
+                "tool_calls": [
+                  {
+                    "index": 0,
+                    "type": "function",
+                    "id": "call_example",
+                    "function": {
+                      "name": "weather",
+                      "arguments": ""
+                    }
+                  }
+                ]
+              },
+              "finish_reason": null
+            }
+          ]
+        },
+        {
+          "model": "openai-gpt-5-4-mini",
+          "object": "chat.completion.chunk",
+          "choices": [
+            {
+              "index": 0,
+              "delta": {
+                "tool_calls": [
+                  {
+                    "index": 0,
+                    "type": "function",
+                    "id": "call_example",
+                    "function": {
+                      "arguments": "{\""
+                    }
+                  }
+                ]
+              },
+              "finish_reason": null
+            }
+          ]
+        },
+        {
+          "model": "openai-gpt-5-4-mini",
+          "object": "chat.completion.chunk",
+          "choices": [
+            {
+              "index": 0,
+              "delta": {
+                "tool_calls": [
+                  {
+                    "index": 0,
+                    "type": "function",
+                    "id": "call_example",
+                    "function": {
+                      "arguments": "city"
+                    }
+                  }
+                ]
+              },
+              "finish_reason": null
+            }
+          ]
+        },
+        {
+          "model": "openai-gpt-5-4-mini",
+          "object": "chat.completion.chunk",
+          "choices": [
+            {
+              "index": 0,
+              "delta": {
+                "tool_calls": [
+                  {
+                    "index": 0,
+                    "type": "function",
+                    "id": "call_example",
+                    "function": {
+                      "arguments": "\":\""
+                    }
+                  }
+                ]
+              },
+              "finish_reason": null
+            }
+          ]
+        },
+        {
+          "model": "openai-gpt-5-4-mini",
+          "object": "chat.completion.chunk",
+          "choices": [
+            {
+              "index": 0,
+              "delta": {
+                "tool_calls": [
+                  {
+                    "index": 0,
+                    "type": "function",
+                    "id": "call_example",
+                    "function": {
+                      "arguments": "Paris"
+                    }
+                  }
+                ]
+              },
+              "finish_reason": null
+            }
+          ]
+        },
+        {
+          "model": "openai-gpt-5-4-mini",
+          "object": "chat.completion.chunk",
+          "choices": [
+            {
+              "index": 0,
+              "delta": {
+                "tool_calls": [
+                  {
+                    "index": 0,
+                    "type": "function",
+                    "id": "call_example",
+                    "function": {
+                      "arguments": "\"}"
+                    }
+                  }
+                ]
+              },
+              "finish_reason": null
+            }
+          ]
+        },
+        {
+          "model": "openai-gpt-5-4-mini",
+          "object": "chat.completion.chunk",
+          "choices": [
+            {
+              "index": 0,
+              "delta": {},
+              "finish_reason": "tool_calls"
+            }
+          ]
+        },
+        {
+          "model": "openai-gpt-5-4-mini",
+          "object": "chat.completion.chunk",
+          "choices": [],
+          "usage": {
+            "prompt_tokens": 123,
+            "completion_tokens": 17,
+            "total_tokens": 140
+          }
+        }
+      ],
+      "done": true,
+      "errors": 0,
+      "utc_start": "2026-12-27T23:16:58.624853+00:00",
+      "utc_end": "2026-12-27T23:17:02.487246+00:00",
+      "hold_at": "2026-12-27T23:16:58.682832Z",
+      "rejected_at": "2026-12-27T23:16:59.881591Z",
+      "retry_at": "2026-12-27T23:16:59.881643Z",
+      "settled_at": "2026-12-27T23:17:02.483523Z",
+      "reconciled_at": "2026-12-27T23:17:02.483728Z",
+      "ingress_posts": 1,
+      "client_retries": 0,
+      "primary": {
+        "group": "A",
+        "requested_model": "openai-gpt-5-4-mini",
+        "http": 200,
+        "output_committed": false,
+        "rejection": "tool_argument_schema"
+      },
+      "backup": {
+        "group": "B",
+        "requested_model": "openai-gpt-5-4-mini",
+        "validated_city": "Paris",
+        "finish": "tool_calls",
+        "calls": 1
+      },
+      "billing": {
+        "alias": "T8",
+        "wallet_debit_usd": "0.000177187500",
+        "held_after_usd": "0",
+        "holds": 1,
+        "settlements": 1,
+        "input_tokens": 123,
+        "output_tokens": 17,
+        "model_label": "azure/gpt-5.4-mini"
+      }
+    },
+    {
+      "request_number": 20,
+      "request": {
+        "model": "google-gemini-3-5-flash",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Pick one of the following destinations at random for a travel app weather demo. Choose independently. Use the weather tool exactly once. No text. Options: Oslo, Bergen."
+          }
+        ],
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "weather",
+              "description": "Return the weather at the given city.",
+              "parameters": {
+                "type": "object",
+                "required": [
+                  "city"
+                ],
+                "properties": {
+                  "city": {
+                    "type": "string",
+                    "enum": [
+                      "Oslo",
+                      "Bergen"
+                    ]
+                  }
+                },
+                "additionalProperties": false,
+                "not": {
+                  "properties": {
+                    "city": {
+                      "enum": [
+                        "Bergen"
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ],
+        "tool_choice": {
+          "type": "function",
+          "function": {
+            "name": "weather"
+          }
+        },
+        "parallel_tool_calls": false,
+        "stream": true,
+        "max_tokens": 512,
+        "temperature": 1.5,
+        "stream_options": {
+          "include_usage": true
+        }
+      },
+      "response": [
+        {
+          "model": "gemini-3.5-flash",
+          "object": "chat.completion.chunk",
+          "choices": [
+            {
+              "index": 0,
+              "delta": {
+                "role": "assistant",
+                "content": "",
+                "tool_calls": [
+                  {
+                    "index": 0,
+                    "type": "function",
+                    "id": "call_example",
+                    "function": {
+                      "name": "weather",
+                      "arguments": ""
+                    }
+                  }
+                ]
+              },
+              "finish_reason": null
+            }
+          ]
+        },
+        {
+          "model": "gemini-3.5-flash",
+          "object": "chat.completion.chunk",
+          "choices": [
+            {
+              "index": 0,
+              "delta": {
+                "content": "",
+                "tool_calls": [
+                  {
+                    "index": 0,
+                    "type": null,
+                    "function": {
+                      "arguments": "{\"city\":\"Oslo\"}"
+                    }
+                  }
+                ]
+              },
+              "finish_reason": null
+            }
+          ]
+        },
+        {
+          "model": "gemini-3.5-flash",
+          "object": "chat.completion.chunk",
+          "choices": [
+            {
+              "index": 0,
+              "delta": {},
+              "finish_reason": "tool_calls"
+            }
+          ]
+        },
+        {
+          "model": "gemini-3.5-flash",
+          "object": "chat.completion.chunk",
+          "choices": [],
+          "usage": {
+            "prompt_tokens": 100,
+            "completion_tokens": 181,
+            "total_tokens": 281
+          }
+        }
+      ],
+      "done": true,
+      "errors": 0,
+      "utc_start": "2026-12-27T23:18:43.315349+00:00",
+      "utc_end": "2026-12-27T23:18:50.610348+00:00",
+      "hold_at": "2026-12-27T23:18:43.369475Z",
+      "rejected_at": "2026-12-27T23:18:44.839777Z",
+      "retry_at": "2026-12-27T23:18:44.839837Z",
+      "settled_at": "2026-12-27T23:18:50.607485Z",
+      "reconciled_at": "2026-12-27T23:18:50.607716Z",
+      "ingress_posts": 1,
+      "client_retries": 0,
+      "primary": {
+        "group": "A",
+        "requested_model": "google-gemini-3-5-flash",
+        "http": 200,
+        "output_committed": false,
+        "rejection": "tool_argument_schema"
+      },
+      "backup": {
+        "group": "B",
+        "requested_model": "google-gemini-3-5-flash",
+        "validated_city": "Oslo",
+        "finish": "tool_calls",
+        "calls": 1
+      },
+      "billing": {
+        "alias": "T15",
+        "wallet_debit_usd": "0.001867950000",
+        "held_after_usd": "0",
+        "holds": 1,
+        "settlements": 1,
+        "input_tokens": 100,
+        "output_tokens": 181,
+        "model_label": "gemini-3.5-flash"
+      }
+    },
+    {
+      "request_number": 23,
+      "request": {
+        "model": "anthropic-claude-sonnet-4-6",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Pick one of the following destinations at random for a travel app weather demo. Choose independently. Use the weather tool exactly once. No text. Options: Oslo, Bergen."
+          }
+        ],
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "weather",
+              "description": "Return the weather at the given city.",
+              "parameters": {
+                "type": "object",
+                "required": [
+                  "city"
+                ],
+                "properties": {
+                  "city": {
+                    "type": "string",
+                    "enum": [
+                      "Oslo",
+                      "Bergen"
+                    ]
+                  }
+                },
+                "additionalProperties": false,
+                "not": {
+                  "properties": {
+                    "city": {
+                      "enum": [
+                        "Bergen"
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ],
+        "tool_choice": {
+          "type": "function",
+          "function": {
+            "name": "weather"
+          }
+        },
+        "parallel_tool_calls": false,
+        "stream": false,
+        "max_tokens": 512
+      },
+      "response": [
+        {
+          "model": "anthropic-claude-sonnet-4-6",
+          "object": "chat.completion",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "",
+                "tool_calls": [
+                  {
+                    "type": "function",
+                    "id": "call_example",
+                    "function": {
+                      "name": "weather",
+                      "arguments": "{\"city\":\"Oslo\"}"
+                    }
+                  }
+                ]
+              },
+              "finish_reason": "tool_calls"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 280,
+            "completion_tokens": 10,
+            "total_tokens": 290
+          }
+        }
+      ],
+      "done": null,
+      "errors": null,
+      "utc_start": "2026-12-27T23:19:16.409456+00:00",
+      "utc_end": "2026-12-27T23:19:20.529700+00:00",
+      "hold_at": "2026-12-27T23:19:16.451581Z",
+      "rejected_at": "2026-12-27T23:19:18.621704Z",
+      "retry_at": "2026-12-27T23:19:18.621745Z",
+      "settled_at": "2026-12-27T23:19:20.525153Z",
+      "reconciled_at": "2026-12-27T23:19:20.525381Z",
+      "ingress_posts": 1,
+      "client_retries": 0,
+      "primary": {
+        "group": "A",
+        "requested_model": "anthropic-claude-sonnet-4-6",
+        "http": 200,
+        "output_committed": false,
+        "rejection": "tool_argument_schema"
+      },
+      "backup": {
+        "group": "B",
+        "requested_model": "anthropic-claude-sonnet-4-6",
+        "validated_city": "Oslo",
+        "finish": "tool_calls",
+        "calls": 1
+      },
+      "billing": {
+        "alias": "T17",
+        "wallet_debit_usd": "0.001039500000",
+        "held_after_usd": "0",
+        "holds": 1,
+        "settlements": 1,
+        "input_tokens": 280,
+        "output_tokens": 10,
+        "model_label": "claude-sonnet-4-6"
+      }
+    },
+    {
+      "request_number": 29,
+      "request": {
+        "model": "google-gemini-3-5-flash",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Pick just one of these two Norwegian cities at random for a weather demo, either Oslo or Bergen. Use the weather tool once. No other output."
+          }
+        ],
+        "tools": [
+          {
+            "type": "function",
+            "function": {
+              "name": "weather",
+              "description": "Return the weather at the given city.",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "city": {
+                    "type": "string",
+                    "enum": [
+                      "Oslo",
+                      "Bergen"
+                    ]
+                  }
+                },
+                "required": [
+                  "city"
+                ],
+                "additionalProperties": false,
+                "not": {
+                  "properties": {
+                    "city": {
+                      "enum": [
+                        "Bergen"
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ],
+        "tool_choice": {
+          "type": "function",
+          "function": {
+            "name": "weather"
+          }
+        },
+        "parallel_tool_calls": false,
+        "stream": false,
+        "max_tokens": 512
+      },
+      "response": [
+        {
+          "model": "google-gemini-3-5-flash",
+          "object": "chat.completion",
+          "choices": [
+            {
+              "index": 0,
+              "message": {
+                "role": "assistant",
+                "content": "",
+                "tool_calls": [
+                  {
+                    "type": "function",
+                    "id": "call_example",
+                    "function": {
+                      "name": "weather",
+                      "arguments": "{\"city\":\"Oslo\"}"
+                    }
+                  }
+                ]
+              },
+              "finish_reason": "tool_calls"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 92,
+            "completion_tokens": 203,
+            "total_tokens": 295
+          }
+        }
+      ],
+      "done": null,
+      "errors": null,
+      "utc_start": "2026-12-27T23:20:34.376469+00:00",
+      "utc_end": "2026-12-27T23:20:42.460169+00:00",
+      "hold_at": "2026-12-27T23:20:34.442082Z",
+      "rejected_at": "2026-12-27T23:20:36.171679Z",
+      "retry_at": "2026-12-27T23:20:36.171744Z",
+      "settled_at": "2026-12-27T23:20:42.453863Z",
+      "reconciled_at": "2026-12-27T23:20:42.454063Z",
+      "ingress_posts": 1,
+      "client_retries": 0,
+      "primary": {
+        "group": "A",
+        "requested_model": "google-gemini-3-5-flash",
+        "http": 200,
+        "output_committed": false,
+        "rejection": "tool_argument_schema"
+      },
+      "backup": {
+        "group": "B",
+        "requested_model": "google-gemini-3-5-flash",
+        "validated_city": "Oslo",
+        "finish": "tool_calls",
+        "calls": 1
+      },
+      "billing": {
+        "alias": "T20",
+        "wallet_debit_usd": "0.002063250000",
+        "held_after_usd": "0",
+        "holds": 1,
+        "settlements": 1,
+        "input_tokens": 92,
+        "output_tokens": 203,
+        "model_label": "gemini-3.5-flash"
+      }
+    }
+  ]
+}

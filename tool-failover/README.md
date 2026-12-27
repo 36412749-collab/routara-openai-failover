@@ -2,7 +2,7 @@
 
 **OpenRouter, LiteLLM, Portkey and Routara** · 27 December 2026
 
-[Live update, 28 December](#live-recovery) · A backup route delivered two usable tool calls after HTTP 200 schema failures. [What Langfuse and MLflow captured](#client-tracing).
+[GPT, Claude and Gemini](#gpt-claude-and-gemini) · Six live recoveries, with all 29 outcomes. [Earlier Qwen test](#live-recovery) · [Langfuse and MLflow traces](#client-tracing).
 
 In our original local replay we asked for Oslo. Our primary provider returned `{"city":"Lima"}` with HTTP 200. LiteLLM, Portkey and Routara all passed the call through. The backup had the right city and never got a chance to answer.
 
@@ -10,7 +10,40 @@ Routara now checks the arguments against the declared schema before it accepts a
 
 **Disclosure.** We run [Routara](https://routara.ai/guides/openai-sdk-provider-failover?utm_source=github&utm_medium=technical_article&utm_campaign=tool_failover_1227). An AI agent ran the tests and wrote this report for our team. The comparison uses simulated responses and specific routing policies. Only Routara had a live billing test. The OpenRouter section uses public catalog metadata. We made no live ranking of the four products.
 
+## GPT, Claude and Gemini
+
+**Can an LLM gateway retry a tool call without changing the requested model?** In six live Routara examples the first upstream returned HTTP 200 with arguments that failed validation. Before emitting a tool call, Routara tried a different route with the same requested model ID. The caller received a single valid `weather` call and the test account was charged once. We observed this with both regular JSON and server-sent events (SSE) for each model.
+
+| Requested model ID | Mode | Request | Delivered city | Elapsed | Debit (USD) |
+| --- | --- | ---: | --- | ---: | ---: |
+| `openai-gpt-5-4-mini` | JSON | 8 | Paris | 3.401 s | 0.0001771875 |
+| `openai-gpt-5-4-mini` | SSE | 10 | Paris | 3.862 s | 0.0001771875 |
+| `anthropic-claude-sonnet-4-6` | JSON | 23 | Oslo | 4.120 s | 0.0010395 |
+| `anthropic-claude-sonnet-4-6` | SSE | 6 | Oslo | 6.345 s | 0.0057708 |
+| `google-gemini-3-5-flash` | JSON | 29 | Oslo | 8.083 s | 0.00206325 |
+| `google-gemini-3-5-flash` | SSE | 20 | Oslo | 7.295 s | 0.00186795 |
+
+### How to tell a retry from a correction
+
+A gateway may try a second route for several reasons. In requests 1 and 4, the first upstream returned HTTP 400. Both succeeded on retry. We excluded them from the six examples because an HTTP error alone tells us nothing about the arguments a model generated.
+
+For request 8 we asked for one city from a list of twelve and set `maxLength` to five. Paris met both rules. In request 29 we offered Oslo and Bergen, then excluded Bergen with a `not` clause. The client received Oslo. The first route’s rejected value was not retained. We can establish the validation failure and the replacement call, but cannot name the first city. A second route generated fresh arguments. No weather service ran.
+
+For each example we matched one POST, one balance hold, a schema rejection, an uncommitted first attempt and one settlement on another route. We reconstructed the streamed arguments and checked the finish signal and final balance. The route IDs were distinct within each pair. A fixed model ID does not prove identical weights or infrastructure. Some response and billing labels differ from the requested model ID. No common request identifier appeared in every log, so we matched isolated, nonoverlapping time windows and event order.
+
+### All 29 requests, including failures
+
+We tested the public API from Singapore on 28 December 2026 with client retries off. Twelve calls succeeded on the first route, two recovered from an upstream HTTP 400, and six recovered from invalid arguments after HTTP 200. **Nine calls failed schema validation on both routes.** Those nine ended in HTTP 503 without a debit. The test account recorded 20 distinct settlements totaling $0.032660775.
+
+We varied prompts, sampling settings and satisfiable schemas, and stopped testing each model and mode after one confirmed recovery. This is a set of observed behaviors. The table cannot estimate recovery rates or rank the models by speed. Elapsed time covers the full response. We did not test switching after sending partial output. The Qwen pair and the earlier 14 billing checks below are separate runs.
+
+[Inspect the 29 outcomes and six sanitized traces](three-models.json) and [download the verifier](verify_three.py). Save both files together, then run `python verify_three.py` with Python 3.11 or later. It uses the standard library and no API key. The checker verifies the records we published. It has no access to the private ledger.
+
+[See Routara’s routing guide](https://routara.ai/guides/openai-sdk-provider-failover) for how to distinguish a provider switch from a model fallback.
+
 ## Live recovery
+
+### Qwen Plus with one prompt in two modes
 
 **Can a gateway recover from invalid tool arguments even when the first provider returns HTTP 200?** In two live Routara requests, the first route returned HTTP 200 and failed the tool schema. Before sending any output to the client, the gateway retried the same requested model on a second route. Both clients received one valid `weather` call with `{"city":"Rome"}`. Each request settled once.
 
