@@ -1,5 +1,7 @@
 # What answered after a 503?
 
+[Gateway comparison in Chinese](comparison-20261227/README.md) · Recalculate three published model prices and replay 24 offline SDK cases. No credentials required.
+
 [Check 16 synthetic traces](EVIDENCE-CASES.zh-CN.md#how-to-read-the-16-cases) · Run `python evidence_cases.py` offline to see when a 200 response still leaves the route unproven.
 
 ## Compare the cost of an accepted result

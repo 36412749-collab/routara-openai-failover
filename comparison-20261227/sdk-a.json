@@ -1,0 +1,108 @@
+{
+  "python": "3.11.9",
+  "openai": "3.24.0",
+  "httpx2": "2.13.1",
+  "results": [
+    {
+      "case": "429_then_ok",
+      "retries": "default",
+      "status": [
+        429,
+        200
+      ],
+      "outcome": "text"
+    },
+    {
+      "case": "429_then_ok",
+      "retries": 0,
+      "status": [
+        429
+      ],
+      "outcome": "http_429"
+    },
+    {
+      "case": "503_twice_then_ok",
+      "retries": "default",
+      "status": [
+        503,
+        503,
+        200
+      ],
+      "outcome": "text"
+    },
+    {
+      "case": "503_twice_then_ok",
+      "retries": 0,
+      "status": [
+        503
+      ],
+      "outcome": "http_503"
+    },
+    {
+      "case": "503_until_stopped",
+      "retries": "default",
+      "status": [
+        503,
+        503,
+        503
+      ],
+      "outcome": "http_503"
+    },
+    {
+      "case": "503_until_stopped",
+      "retries": 0,
+      "status": [
+        503
+      ],
+      "outcome": "http_503"
+    },
+    {
+      "case": "bad_request",
+      "retries": "default",
+      "status": [
+        400
+      ],
+      "outcome": "http_400"
+    },
+    {
+      "case": "bad_request",
+      "retries": 0,
+      "status": [
+        400
+      ],
+      "outcome": "http_400"
+    },
+    {
+      "case": "empty_text",
+      "retries": "default",
+      "status": [
+        200
+      ],
+      "outcome": "no_text"
+    },
+    {
+      "case": "empty_text",
+      "retries": 0,
+      "status": [
+        200
+      ],
+      "outcome": "no_text"
+    },
+    {
+      "case": "valid_tool",
+      "retries": "default",
+      "status": [
+        200
+      ],
+      "outcome": "tool_request"
+    },
+    {
+      "case": "valid_tool",
+      "retries": 0,
+      "status": [
+        200
+      ],
+      "outcome": "tool_request"
+    }
+  ]
+}
