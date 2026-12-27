@@ -1,0 +1,427 @@
+{
+  "date_utc": "2026-12-27",
+  "publisher": "Routara",
+  "scope": "Operator measurements. The two local repetitions agreed for each fixture. The live sample used a separate internal QA account. No tool executed.",
+  "local_replay": [
+    {
+      "fixture": "good",
+      "original": {
+        "attempts": [
+          "A"
+        ],
+        "http": 200,
+        "bill_jobs": 1,
+        "verdict": "valid"
+      },
+      "backup_oslo": {
+        "attempts": [
+          "A"
+        ],
+        "http": 200,
+        "bill_jobs": 1,
+        "city": "Oslo"
+      },
+      "backup_lima": {
+        "attempts": [
+          "A"
+        ],
+        "http": 200,
+        "bill_jobs": 1,
+        "city": "Oslo"
+      }
+    },
+    {
+      "fixture": "503",
+      "original": {
+        "attempts": [
+          "A",
+          "B"
+        ],
+        "http": 200,
+        "bill_jobs": 1,
+        "verdict": "valid"
+      },
+      "backup_oslo": {
+        "attempts": [
+          "A",
+          "B"
+        ],
+        "http": 200,
+        "bill_jobs": 1,
+        "city": "Oslo"
+      },
+      "backup_lima": {
+        "attempts": [
+          "A",
+          "B"
+        ],
+        "http": 503,
+        "bill_jobs": 0,
+        "city": null
+      }
+    },
+    {
+      "fixture": "429",
+      "original": {
+        "attempts": [
+          "A",
+          "B"
+        ],
+        "http": 200,
+        "bill_jobs": 1,
+        "verdict": "valid"
+      },
+      "backup_oslo": {
+        "attempts": [
+          "A",
+          "B"
+        ],
+        "http": 200,
+        "bill_jobs": 1,
+        "city": "Oslo"
+      },
+      "backup_lima": {
+        "attempts": [
+          "A",
+          "B",
+          "A"
+        ],
+        "http": 503,
+        "bill_jobs": 0,
+        "city": null
+      }
+    },
+    {
+      "fixture": "400",
+      "original": {
+        "attempts": [
+          "A",
+          "B"
+        ],
+        "http": 200,
+        "bill_jobs": 1,
+        "verdict": "valid"
+      },
+      "backup_oslo": {
+        "attempts": [
+          "A",
+          "B"
+        ],
+        "http": 200,
+        "bill_jobs": 1,
+        "city": "Oslo"
+      },
+      "backup_lima": {
+        "attempts": [
+          "A",
+          "B"
+        ],
+        "http": 503,
+        "bill_jobs": 0,
+        "city": null
+      }
+    },
+    {
+      "fixture": "empty",
+      "original": {
+        "attempts": [
+          "A",
+          "B"
+        ],
+        "http": 200,
+        "bill_jobs": 1,
+        "verdict": "valid"
+      },
+      "backup_oslo": {
+        "attempts": [
+          "A",
+          "B"
+        ],
+        "http": 200,
+        "bill_jobs": 1,
+        "city": "Oslo"
+      },
+      "backup_lima": {
+        "attempts": [
+          "A",
+          "B"
+        ],
+        "http": 503,
+        "bill_jobs": 0,
+        "city": null
+      }
+    },
+    {
+      "fixture": "missing",
+      "original": {
+        "attempts": [
+          "A"
+        ],
+        "http": 200,
+        "bill_jobs": 1,
+        "verdict": "invalid args"
+      },
+      "backup_oslo": {
+        "attempts": [
+          "A",
+          "B"
+        ],
+        "http": 200,
+        "bill_jobs": 1,
+        "city": "Oslo"
+      },
+      "backup_lima": {
+        "attempts": [
+          "A",
+          "B"
+        ],
+        "http": 503,
+        "bill_jobs": 0,
+        "city": null
+      }
+    },
+    {
+      "fixture": "wrong",
+      "original": {
+        "attempts": [
+          "A"
+        ],
+        "http": 200,
+        "bill_jobs": 1,
+        "verdict": "invalid args"
+      },
+      "backup_oslo": {
+        "attempts": [
+          "A",
+          "B"
+        ],
+        "http": 200,
+        "bill_jobs": 1,
+        "city": "Oslo"
+      },
+      "backup_lima": {
+        "attempts": [
+          "A",
+          "B"
+        ],
+        "http": 503,
+        "bill_jobs": 0,
+        "city": null
+      }
+    },
+    {
+      "fixture": "malformed",
+      "original": {
+        "attempts": [
+          "A",
+          "B"
+        ],
+        "http": 200,
+        "bill_jobs": 1,
+        "verdict": "valid"
+      },
+      "backup_oslo": {
+        "attempts": [
+          "A",
+          "B"
+        ],
+        "http": 200,
+        "bill_jobs": 1,
+        "city": "Oslo"
+      },
+      "backup_lima": {
+        "attempts": [
+          "A",
+          "B"
+        ],
+        "http": 503,
+        "bill_jobs": 0,
+        "city": null
+      }
+    }
+  ],
+  "live_test": {
+    "endpoint": "POST https://api.routara.ai/v1/chat/completions",
+    "model_ids": "Requested Routara API identifiers. The bad definition failed before routing.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "city": {
+          "type": "string",
+          "enum": [
+            "Oslo"
+          ]
+        }
+      },
+      "required": [
+        "city"
+      ],
+      "additionalProperties": false
+    },
+    "variations": {
+      "valid": {},
+      "bad_definition": {
+        "required": false
+      },
+      "unsatisfiable": {
+        "maxProperties": 0
+      }
+    },
+    "requests": [
+      {
+        "test": "unsatisfiable",
+        "model": "google-gemini-3-5-flash",
+        "transport": "JSON",
+        "http": 503,
+        "result": "no_usable_response",
+        "billing_rows_added": 0,
+        "distinct_settlements_added": 0,
+        "balance_changed": false,
+        "hold_released": true
+      },
+      {
+        "test": "unsatisfiable",
+        "model": "google-gemini-3-5-flash",
+        "transport": "SSE",
+        "http": 503,
+        "result": "no_usable_response",
+        "billing_rows_added": 0,
+        "distinct_settlements_added": 0,
+        "balance_changed": false,
+        "hold_released": true
+      },
+      {
+        "test": "valid",
+        "model": "google-gemini-3-5-flash",
+        "transport": "JSON",
+        "http": 200,
+        "result": "weather(Oslo)",
+        "billing_rows_added": 1,
+        "distinct_settlements_added": 1,
+        "balance_changed": true,
+        "hold_released": true
+      },
+      {
+        "test": "valid",
+        "model": "google-gemini-3-5-flash",
+        "transport": "SSE",
+        "http": 200,
+        "result": "weather(Oslo)",
+        "billing_rows_added": 1,
+        "distinct_settlements_added": 1,
+        "balance_changed": true,
+        "hold_released": true
+      },
+      {
+        "test": "bad_definition",
+        "model": "openai-gpt-5-4-mini",
+        "transport": "JSON",
+        "http": 400,
+        "result": "invalid_tools",
+        "billing_rows_added": 0,
+        "distinct_settlements_added": 0,
+        "balance_changed": false,
+        "hold_released": true
+      },
+      {
+        "test": "bad_definition",
+        "model": "openai-gpt-5-4-mini",
+        "transport": "SSE",
+        "http": 400,
+        "result": "invalid_tools",
+        "billing_rows_added": 0,
+        "distinct_settlements_added": 0,
+        "balance_changed": false,
+        "hold_released": true
+      },
+      {
+        "test": "unsatisfiable",
+        "model": "openai-gpt-5-4-mini",
+        "transport": "JSON",
+        "http": 503,
+        "result": "no_usable_response",
+        "billing_rows_added": 0,
+        "distinct_settlements_added": 0,
+        "balance_changed": false,
+        "hold_released": true
+      },
+      {
+        "test": "unsatisfiable",
+        "model": "openai-gpt-5-4-mini",
+        "transport": "SSE",
+        "http": 503,
+        "result": "no_usable_response",
+        "billing_rows_added": 0,
+        "distinct_settlements_added": 0,
+        "balance_changed": false,
+        "hold_released": true
+      },
+      {
+        "test": "valid",
+        "model": "openai-gpt-5-4-mini",
+        "transport": "JSON",
+        "http": 200,
+        "result": "weather(Oslo)",
+        "billing_rows_added": 1,
+        "distinct_settlements_added": 1,
+        "balance_changed": true,
+        "hold_released": true
+      },
+      {
+        "test": "valid",
+        "model": "openai-gpt-5-4-mini",
+        "transport": "SSE",
+        "http": 200,
+        "result": "weather(Oslo)",
+        "billing_rows_added": 1,
+        "distinct_settlements_added": 1,
+        "balance_changed": true,
+        "hold_released": true
+      },
+      {
+        "test": "unsatisfiable",
+        "model": "anthropic-claude-sonnet-4-6",
+        "transport": "JSON",
+        "http": 503,
+        "result": "no_usable_response",
+        "billing_rows_added": 0,
+        "distinct_settlements_added": 0,
+        "balance_changed": false,
+        "hold_released": true
+      },
+      {
+        "test": "unsatisfiable",
+        "model": "anthropic-claude-sonnet-4-6",
+        "transport": "SSE",
+        "http": 503,
+        "result": "no_usable_response",
+        "billing_rows_added": 0,
+        "distinct_settlements_added": 0,
+        "balance_changed": false,
+        "hold_released": true
+      },
+      {
+        "test": "valid",
+        "model": "anthropic-claude-sonnet-4-6",
+        "transport": "JSON",
+        "http": 200,
+        "result": "weather(Oslo)",
+        "billing_rows_added": 1,
+        "distinct_settlements_added": 1,
+        "balance_changed": true,
+        "hold_released": true
+      },
+      {
+        "test": "valid",
+        "model": "anthropic-claude-sonnet-4-6",
+        "transport": "SSE",
+        "http": 200,
+        "result": "weather(Oslo)",
+        "billing_rows_added": 1,
+        "distinct_settlements_added": 1,
+        "balance_changed": true,
+        "hold_released": true
+      }
+    ]
+  }
+}
