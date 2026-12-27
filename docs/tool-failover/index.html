@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OpenRouter vs LiteLLM vs Portkey vs Routara | Tool call failover tests</title>
+<meta name="description" content="Eight repeatable failure cases for tool calls. Compare LiteLLM, Portkey and Routara traces and check OpenRouter’s endpoint catalog for same-model failover.">
+<link rel="canonical" href="https://36412749-collab.github.io/routara-openai-failover/tool-failover/">
+<meta property="og:title" content="Which LLM gateway keeps tool calls usable during failover?">
+<meta property="og:description" content="One wrong city, three HTTP 200s. Compare tool-call failure traces and reproduce two gateway configurations locally.">
+<meta property="og:type" content="article"><meta property="og:url" content="https://36412749-collab.github.io/routara-openai-failover/tool-failover/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Which LLM gateway keeps tool calls usable during failover?", "url": "https://36412749-collab.github.io/routara-openai-failover/tool-failover/", "inLanguage": "en", "datePublished": "2026-12-27", "author": {"@type": "Organization", "name": "Routara", "url": "https://routara.ai/"}, "about": [{"@type": "SoftwareApplication", "name": "LiteLLM"}, {"@type": "SoftwareApplication", "name": "Portkey"}, {"@type": "SoftwareApplication", "name": "OpenRouter"}, {"@type": "SoftwareApplication", "name": "Routara"}]}</script>
+<style>
+*{box-sizing:border-box}html{scroll-padding:2rem}body{margin:0;color:#15362f;background:#f7f6ee;font:18px/1.63 system-ui,sans-serif}main{width:min(896px,91%);margin:auto;padding:3rem 0}header,footer{display:flex;justify-content:space-between;gap:1.1rem;flex-wrap:wrap;border-top:2px solid #164936;padding:1.2rem 0;color:#24554d;font:700 13px/1.45 ui-monospace,monospace;letter-spacing:.065em}header span{color:#9a411d}
+h1,h2{font-family:Georgia,serif;font-weight:500;letter-spacing:-.033em;color:#103d32;line-height:1.06;text-wrap:balance}h1{font-size:clamp(2.45rem,6.3vw,4.5rem);margin:.54em 0 .42em}h2{font-size:clamp(1.85rem,4.4vw,2.6rem);margin:1.45em 0 .66em;border-top:1px solid #b3c4bb;padding-top:.8em}p,ul{max-width:76ch}article>p:first-of-type{font-size:16px;letter-spacing:.018em;color:#904112}article>p:nth-of-type(2){font:1.43em/1.42 Georgia,serif}article>p:nth-of-type(4){border-left:3px solid #ce7238;padding-left:1.2rem;font-size:.9em;color:#345247}
+a{color:#046156;text-underline-offset:.2em;text-decoration-thickness:1px}a:hover{color:#a33f14}li{margin:.75rem 0}code{font: .88em ui-monospace,monospace;overflow-wrap:anywhere;background:#e6ece1;color:#183f36;padding:.13em .27em}pre{background:#0f372e;color:#f6f3dc;padding:1.2rem;overflow:auto;line-height:1.6}pre code{color:inherit;background:none;white-space:pre;padding:0}.scroll{overflow:auto;margin:1.5rem 0}table{width:100%;border-collapse:collapse;min-width:650px;background:#fffef9;font-size:.91em;line-height:1.46}th,td{text-align:left;padding:.84rem;border-bottom:1px solid #d5e0d4;vertical-align:top}th{background:#124335;color:#fffef7;font-weight:550}td:first-child{font-weight:590}tr:hover td{background:#edf2e5}footer{margin-top:3.4rem;letter-spacing:0;font-weight:500}nav{display:flex;flex-wrap:wrap;gap:.95rem} @media(max-width:680px){main{padding:1.25rem 0}body{font-size:16px}header{gap:.8rem;font-size:12px}article>p:nth-of-type(2){font-size:1.2rem}.scroll{border-right:2px solid #cd9668}th,td{padding:.65rem}td:first-child,th:first-child{position:sticky;left:0;min-width:111px;max-width:142px}td:first-child{background:#efefe4}}@media print{.scroll{overflow:visible}table{min-width:0;font-size:10pt}body{font-size:11pt}pre{white-space:pre-wrap}h1{font-size:30pt}h2{break-after:avoid}tr{break-inside:avoid}}
+</style></head><body><main>
+<header><span>ROUTARA &nbsp;/&nbsp; FAILOVER LAB &nbsp; 04</span><nav><a href="#traces">RESULTS</a><a href="#openrouter">CATALOG</a><a href="#replay">RUN IT</a></nav></header>
+<article><h1 id="article">Which LLM gateway keeps tool calls usable during failover?</h1>
+<p><strong>OpenRouter, LiteLLM, Portkey and Routara</strong> · 27 December 2026</p>
+<p>We asked for the weather in Oslo. Our test server replied with a well-formed JSON object naming Lima. Every local route we tested returned HTTP 200 and passed Lima through to the application. The backup server had the right answer. It never got the request.</p>
+<p>If your application must stay on one model, first count the providers that advertise every parameter your request needs. Then test what happens when a provider returns a plausible but unusable tool call. A second provider only helps if something notices the failure.</p>
+<p><strong>Disclosure.</strong> We operate <a href="https://routara.ai/guides/openai-sdk-provider-failover?utm_source=github&amp;utm_medium=technical_article&amp;utm_campaign=tool_failover_1227">Routara</a>. An AI agent ran these checks and wrote this report for Routara. We tested two open-source routing configurations and our local gateway code with synthetic responses. For OpenRouter, we checked its public catalog and documentation only. All four have different deployment models. We report no live speed, uptime or model quality rankings.</p>
+<h2 id="traces">Where the backup disappeared</h2>
+<p>The example forces one call to <code>weather</code>. The argument schema requires <code>city</code> and permits only <code>"Oslo"</code>. We deliberately chose one allowed value so the pass condition would be easy to check. A real weather app with a free-form city would need an extra check against the user’s request.</p>
+<div aria-label="Comparison table" class="scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Response from A</th>
+<th>LiteLLM Router</th>
+<th>Portkey Gateway</th>
+<th>Routara, local build</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>200, Oslo</td>
+<td>A · valid</td>
+<td>A · valid</td>
+<td>A · valid</td>
+</tr>
+<tr>
+<td>503, unavailable</td>
+<td>B · valid</td>
+<td>B · valid</td>
+<td>B · valid</td>
+</tr>
+<tr>
+<td>429, rate limited</td>
+<td>B · valid</td>
+<td>B · valid</td>
+<td>B · valid</td>
+</tr>
+<tr>
+<td>400, generic request error</td>
+<td>B · valid</td>
+<td>A · HTTP 400</td>
+<td>B · valid</td>
+</tr>
+<tr>
+<td>200, empty response text and no call</td>
+<td>A · no call</td>
+<td>A · no call</td>
+<td>B · valid</td>
+</tr>
+<tr>
+<td>200, truncated argument JSON</td>
+<td>A · broken JSON</td>
+<td>A · broken JSON</td>
+<td>B · valid</td>
+</tr>
+<tr>
+<td>200, arguments are <code>{}</code></td>
+<td>A · missing city</td>
+<td>A · missing city</td>
+<td>A · missing city</td>
+</tr>
+<tr>
+<td>200, city is Lima</td>
+<td>A · wrong city</td>
+<td>A · wrong city</td>
+<td>A · wrong city</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>A</strong> means the primary handled the only attempt. <strong>B</strong> means the gateway tried A and then the healthy backup. Each cell summarizes two identical trials. We checked the outgoing tool declaration and forced tool choice on every attempt. The upstream fixture received both unchanged. No tool ran.</p>
+<p>The 400 row deserves care. We made B accept every request, even after A returned a generic 400. Sending a malformed request to a second provider can repeat the same error and cost another network round trip. A policy that stops at 400 can be the right choice.</p>
+<h2 id="setup">How we configured the three local routes</h2>
+<ul>
+<li><strong>LiteLLM Router 1.115.1</strong> used two model groups with the same upstream model ID, a fallback from A to B, zero retries and cooldowns disabled. We created a fresh Python Router for each case. <a href="https://docs.litellm.ai/docs/router/learn/reliability">Router retries and fallbacks</a> explains where a new deployment or group enters the request path.</li>
+<li><strong>Portkey’s open-source gateway 1.15.2</strong> used two OpenAI-compatible targets and an explicit <code>on_status_codes</code> list of <code>[429, 503]</code>. That choice explains the 400 result. <a href="https://portkey.ai/docs/product/ai-gateway/fallbacks">Portkey’s fallback guide</a> describes how to change the list.</li>
+<li><strong>Routara</strong> used an in-process Go gateway test with an isolated wallet and a fake HTTP transport. Its reply check rejected an absent required call and malformed JSON. A parseable object with missing or out-of-range fields passed. That leaves an application-level validation step even on our own route.</li>
+</ul>
+<p>The two public configurations sent the identical string <code>gpt-4o-mini</code> to loopback endpoints. The Routara test used its GPT‑5.4 route and checked each configured deployment alias. All three received the same synthetic message and argument cases. Model names here are routing labels. No production model generated these responses. Matching a label cannot prove that two providers serve identical weights.</p>
+<h2 id="openrouter">OpenRouter and the difference between two rows and two choices</h2>
+<p><a href="https://openrouter.ai/blog/insights/reliability-failover/">OpenRouter distinguishes provider failover from model fallbacks</a>. If model identity matters, keep a single model ID, leave cross-model alternatives out of the request and review <a href="https://openrouter.ai/docs/guides/routing/provider-selection">provider selection</a>. For tool calls, <code>provider.require_parameters</code> lets you restrict selection to providers that support the request’s parameters.</p>
+<p>We fetched the public endpoint descriptions twice on 27 December, around 08:33 UTC. We counted rows that explicitly advertised <strong>both</strong> <code>tools</code> and <code>tool_choice</code>, then deduplicated provider names.</p>
+<div aria-label="Comparison table" class="scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Catalog ID</th>
+<th style="text-align: right;">Rows</th>
+<th style="text-align: right;">Rows listing both</th>
+<th>Distinct names listing both</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://openrouter.ai/api/v1/models/openai/gpt-4o-mini/endpoints">openai/gpt-4o-mini</a></td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1</td>
+<td>OpenAI</td>
+</tr>
+<tr>
+<td><a href="https://openrouter.ai/api/v1/models/openai/gpt-5.4/endpoints">openai/gpt-5.4</a></td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">4</td>
+<td>OpenAI, Azure</td>
+</tr>
+</tbody>
+</table></div>
+<p>For GPT‑4o mini, the Azure entry omitted both fields. That observation describes the catalog at capture time. It leaves actual endpoint support unresolved. For GPT‑5.4, three entries shared the OpenAI provider name. Four entries therefore offered evidence of only two distinct names. Live health, account access, region, version and data policy can narrow the set further.</p>
+<p><a href="https://github.com/36412749-collab/routara-openai-failover/blob/main/tool-failover/catalog-full.json">Inspect the parameter lists</a> or <a href="https://github.com/36412749-collab/routara-openai-failover/blob/main/tool-failover/catalog.py">fetch a fresh snapshot</a>. We did not inject faults into OpenRouter or test its handling of the Lima response.</p>
+<h2 id="choice">Which would we choose?</h2>
+<div aria-label="Comparison table" class="scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Your constraint</th>
+<th>Where to start</th>
+<th>What to check before switching traffic</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>One managed catalog and a fixed model</td>
+<td>OpenRouter</td>
+<td>Count eligible provider names for the exact request and pin the model version where supported.</td>
+</tr>
+<tr>
+<td>Two deployments you operate</td>
+<td>LiteLLM Router</td>
+<td>Map both to the same approved version. Set a retry budget across the SDK and router.</td>
+</tr>
+<tr>
+<td>A short, explicit list of errors that should trigger failover</td>
+<td>Portkey</td>
+<td>Decide which HTTP failures should stop immediately. Test the policy with a realistic bad request.</td>
+</tr>
+<tr>
+<td>A managed route that must reject empty or broken forced calls</td>
+<td>Routara</td>
+<td>Confirm standby eligibility for your chosen route. Check arguments again before execution. The evidence above covers one local route.</td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="https://kitdev.ai/guides/openrouter-vs-litellm-vs-portkey/">Kitdev’s comparison</a> helped frame the deployment decision. <a href="https://arize.com/resources/best-llm-gateways-comparison/">Arize’s guide</a> explains why request telemetry needs a separate quality check. <a href="https://www.arcade.dev/blog/best-ai-gateways/">Arcade’s comparison</a> raises the next question for an agent. Who may execute the proposed action?</p>
+<p>Check the declared function, parse its arguments, validate the full schema and verify the user’s intent before the tool runs. In this experiment, the final check takes one line.</p>
+<pre><code class="language-python">assert json.loads(call["function"]["arguments"]) == {"city": "Oslo"}
+</code></pre>
+<p>That assertion belongs in a test. In production, reject a mismatch explicitly and log a reason. For an action that changes state, keep an idempotency key and check the first attempt’s status before trying again. This experiment stopped at the proposed call. It did not cover streaming, partial tool execution, multi-turn state or duplicate side effects.</p>
+<h2 id="replay">Reproduce the two open-source routes</h2>
+<p>Use a new Python 3.11 virtual environment and Node 24. From a local copy of <a href="https://github.com/36412749-collab/routara-openai-failover/tree/main/tool-failover">this directory</a>, run the following commands. Package installation requires network access. The inference targets are local fixtures and need no API credentials.</p>
+<pre><code class="language-sh">python -m pip install litellm==1.115.1
+npm install --ignore-scripts --no-save @portkey-ai/gateway@1.15.2
+python replay.py observed.json
+</code></pre>
+<p><a href="https://github.com/36412749-collab/routara-openai-failover/blob/main/tool-failover/replay.py">The runner</a> checks the provider sequence, tool declaration, forced choice, model ID, HTTP code and application verdict. Compare <a href="https://github.com/36412749-collab/routara-openai-failover/blob/main/tool-failover/pass1.json">run one</a> and <a href="https://github.com/36412749-collab/routara-openai-failover/blob/main/tool-failover/pass2.json">run two</a> with a <a href="https://github.com/36412749-collab/routara-openai-failover/blob/main/tool-failover/fresh.json">clean installation</a>. All three files matched byte for byte. Two runs of the private Routara gateway produced the same <a href="https://github.com/36412749-collab/routara-openai-failover/blob/main/tool-failover/routara-local.json">sanitized trace</a>. The public script covers the open-source pair only.</p>
+<p>The shortest useful test for your own stack is to change the primary response from a 503 to a 200 with one wrong argument. Watch which provider gets called, what your application accepts and whether the tool runs.</p></article>
+<footer><a href="../">Cost per accepted answer ↗</a><a href="https://github.com/36412749-collab/routara-openai-failover/tree/main/tool-failover">Source and traces on GitHub ↗</a></footer>
+</main></body></html>

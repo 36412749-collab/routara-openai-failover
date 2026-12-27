@@ -1,0 +1,139 @@
+[
+  {
+    "when_utc": "2026-12-27T08:33:08+00:00",
+    "model": "openai/gpt-4o-mini",
+    "source": "https://openrouter.ai/api/v1/models/openai/gpt-4o-mini/endpoints",
+    "entries": [
+      {
+        "provider": "Azure",
+        "name": "Azure | openai/gpt-4o-mini",
+        "parameter_list": [
+          "temperature",
+          "top_p",
+          "max_completion_tokens",
+          "stop",
+          "frequency_penalty",
+          "presence_penalty",
+          "web_search_options",
+          "seed",
+          "logit_bias",
+          "logprobs",
+          "top_logprobs",
+          "response_format",
+          "structured_outputs"
+        ],
+        "tools": false,
+        "tool_choice": false,
+        "both": false
+      },
+      {
+        "provider": "OpenAI",
+        "name": "OpenAI | openai/gpt-4o-mini",
+        "parameter_list": [
+          "seed",
+          "max_tokens",
+          "response_format",
+          "structured_outputs",
+          "tools",
+          "tool_choice",
+          "frequency_penalty",
+          "logit_bias",
+          "logprobs",
+          "prediction",
+          "presence_penalty",
+          "stop",
+          "temperature",
+          "top_logprobs",
+          "top_p",
+          "web_search_options"
+        ],
+        "tools": true,
+        "tool_choice": true,
+        "both": true
+      }
+    ]
+  },
+  {
+    "when_utc": "2026-12-27T08:33:10+00:00",
+    "model": "openai/gpt-5.4",
+    "source": "https://openrouter.ai/api/v1/models/openai/gpt-5.4/endpoints",
+    "entries": [
+      {
+        "provider": "OpenAI",
+        "name": "OpenAI | openai/gpt-5.4-20260305",
+        "parameter_list": [
+          "reasoning",
+          "include_reasoning",
+          "seed",
+          "max_tokens",
+          "response_format",
+          "structured_outputs",
+          "tools",
+          "tool_choice",
+          "verbosity",
+          "reasoning_effort"
+        ],
+        "tools": true,
+        "tool_choice": true,
+        "both": true
+      },
+      {
+        "provider": "Azure",
+        "name": "Azure | openai/gpt-5.4-20260305",
+        "parameter_list": [
+          "reasoning",
+          "include_reasoning",
+          "max_completion_tokens",
+          "tools",
+          "tool_choice",
+          "seed",
+          "response_format",
+          "structured_outputs",
+          "verbosity",
+          "reasoning_effort"
+        ],
+        "tools": true,
+        "tool_choice": true,
+        "both": true
+      },
+      {
+        "provider": "OpenAI",
+        "name": "OpenAI | openai/gpt-5.4-20260305",
+        "parameter_list": [
+          "reasoning",
+          "include_reasoning",
+          "seed",
+          "max_tokens",
+          "response_format",
+          "structured_outputs",
+          "tools",
+          "tool_choice",
+          "verbosity",
+          "reasoning_effort"
+        ],
+        "tools": true,
+        "tool_choice": true,
+        "both": true
+      },
+      {
+        "provider": "OpenAI",
+        "name": "OpenAI | openai/gpt-5.4-20260305",
+        "parameter_list": [
+          "reasoning",
+          "include_reasoning",
+          "seed",
+          "max_tokens",
+          "response_format",
+          "structured_outputs",
+          "tools",
+          "tool_choice",
+          "verbosity",
+          "reasoning_effort"
+        ],
+        "tools": true,
+        "tool_choice": true,
+        "both": true
+      }
+    ]
+  }
+]

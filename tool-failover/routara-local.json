@@ -1,0 +1,303 @@
+{
+  "source": "Routara local Go gateway, in-memory transport, synthetic responses. No inference or tool execution. A and B use deployment aliases for the same configured GPT-5.4 route.",
+  "rounds": [
+    [
+      {
+        "case": "good",
+        "http": 200,
+        "trace": [
+          {
+            "choice": true,
+            "expectedAlias": true,
+            "http": 200,
+            "schema": true,
+            "target": "A"
+          }
+        ],
+        "verdict": "valid"
+      },
+      {
+        "case": "503",
+        "http": 200,
+        "trace": [
+          {
+            "choice": true,
+            "expectedAlias": true,
+            "http": 503,
+            "schema": true,
+            "target": "A"
+          },
+          {
+            "choice": true,
+            "expectedAlias": true,
+            "http": 200,
+            "schema": true,
+            "target": "B"
+          }
+        ],
+        "verdict": "valid"
+      },
+      {
+        "case": "429",
+        "http": 200,
+        "trace": [
+          {
+            "choice": true,
+            "expectedAlias": true,
+            "http": 429,
+            "schema": true,
+            "target": "A"
+          },
+          {
+            "choice": true,
+            "expectedAlias": true,
+            "http": 200,
+            "schema": true,
+            "target": "B"
+          }
+        ],
+        "verdict": "valid"
+      },
+      {
+        "case": "400",
+        "http": 200,
+        "trace": [
+          {
+            "choice": true,
+            "expectedAlias": true,
+            "http": 400,
+            "schema": true,
+            "target": "A"
+          },
+          {
+            "choice": true,
+            "expectedAlias": true,
+            "http": 200,
+            "schema": true,
+            "target": "B"
+          }
+        ],
+        "verdict": "valid"
+      },
+      {
+        "case": "empty",
+        "http": 200,
+        "trace": [
+          {
+            "choice": true,
+            "expectedAlias": true,
+            "http": 200,
+            "schema": true,
+            "target": "A"
+          },
+          {
+            "choice": true,
+            "expectedAlias": true,
+            "http": 200,
+            "schema": true,
+            "target": "B"
+          }
+        ],
+        "verdict": "valid"
+      },
+      {
+        "case": "missing",
+        "http": 200,
+        "trace": [
+          {
+            "choice": true,
+            "expectedAlias": true,
+            "http": 200,
+            "schema": true,
+            "target": "A"
+          }
+        ],
+        "verdict": "invalid args"
+      },
+      {
+        "case": "wrong",
+        "http": 200,
+        "trace": [
+          {
+            "choice": true,
+            "expectedAlias": true,
+            "http": 200,
+            "schema": true,
+            "target": "A"
+          }
+        ],
+        "verdict": "invalid args"
+      },
+      {
+        "case": "malformed",
+        "http": 200,
+        "trace": [
+          {
+            "choice": true,
+            "expectedAlias": true,
+            "http": 200,
+            "schema": true,
+            "target": "A"
+          },
+          {
+            "choice": true,
+            "expectedAlias": true,
+            "http": 200,
+            "schema": true,
+            "target": "B"
+          }
+        ],
+        "verdict": "valid"
+      }
+    ],
+    [
+      {
+        "case": "good",
+        "http": 200,
+        "trace": [
+          {
+            "choice": true,
+            "expectedAlias": true,
+            "http": 200,
+            "schema": true,
+            "target": "A"
+          }
+        ],
+        "verdict": "valid"
+      },
+      {
+        "case": "503",
+        "http": 200,
+        "trace": [
+          {
+            "choice": true,
+            "expectedAlias": true,
+            "http": 503,
+            "schema": true,
+            "target": "A"
+          },
+          {
+            "choice": true,
+            "expectedAlias": true,
+            "http": 200,
+            "schema": true,
+            "target": "B"
+          }
+        ],
+        "verdict": "valid"
+      },
+      {
+        "case": "429",
+        "http": 200,
+        "trace": [
+          {
+            "choice": true,
+            "expectedAlias": true,
+            "http": 429,
+            "schema": true,
+            "target": "A"
+          },
+          {
+            "choice": true,
+            "expectedAlias": true,
+            "http": 200,
+            "schema": true,
+            "target": "B"
+          }
+        ],
+        "verdict": "valid"
+      },
+      {
+        "case": "400",
+        "http": 200,
+        "trace": [
+          {
+            "choice": true,
+            "expectedAlias": true,
+            "http": 400,
+            "schema": true,
+            "target": "A"
+          },
+          {
+            "choice": true,
+            "expectedAlias": true,
+            "http": 200,
+            "schema": true,
+            "target": "B"
+          }
+        ],
+        "verdict": "valid"
+      },
+      {
+        "case": "empty",
+        "http": 200,
+        "trace": [
+          {
+            "choice": true,
+            "expectedAlias": true,
+            "http": 200,
+            "schema": true,
+            "target": "A"
+          },
+          {
+            "choice": true,
+            "expectedAlias": true,
+            "http": 200,
+            "schema": true,
+            "target": "B"
+          }
+        ],
+        "verdict": "valid"
+      },
+      {
+        "case": "missing",
+        "http": 200,
+        "trace": [
+          {
+            "choice": true,
+            "expectedAlias": true,
+            "http": 200,
+            "schema": true,
+            "target": "A"
+          }
+        ],
+        "verdict": "invalid args"
+      },
+      {
+        "case": "wrong",
+        "http": 200,
+        "trace": [
+          {
+            "choice": true,
+            "expectedAlias": true,
+            "http": 200,
+            "schema": true,
+            "target": "A"
+          }
+        ],
+        "verdict": "invalid args"
+      },
+      {
+        "case": "malformed",
+        "http": 200,
+        "trace": [
+          {
+            "choice": true,
+            "expectedAlias": true,
+            "http": 200,
+            "schema": true,
+            "target": "A"
+          },
+          {
+            "choice": true,
+            "expectedAlias": true,
+            "http": 200,
+            "schema": true,
+            "target": "B"
+          }
+        ],
+        "verdict": "valid"
+      }
+    ]
+  ]
+}
