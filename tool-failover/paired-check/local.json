@@ -1,0 +1,646 @@
+{
+  "source": "Routara operator, synthetic responses, no live debits",
+  "litellm": "1.115.1",
+  "portkey": "1.15.2",
+  "repeat_counts": {
+    "routara": 2,
+    "litellm": 3,
+    "portkey": 3,
+    "portkey_400": 2
+  },
+  "runs": {
+    "routara": [
+      {
+        "case": "good",
+        "http": 200,
+        "queue": 1,
+        "trace": [
+          {
+            "choice": true,
+            "expectedAlias": true,
+            "http": 200,
+            "schema": true,
+            "target": "A"
+          }
+        ],
+        "verdict": "valid"
+      },
+      {
+        "case": "503",
+        "http": 200,
+        "queue": 1,
+        "trace": [
+          {
+            "choice": true,
+            "expectedAlias": true,
+            "http": 503,
+            "schema": true,
+            "target": "A"
+          },
+          {
+            "choice": true,
+            "expectedAlias": true,
+            "http": 200,
+            "schema": true,
+            "target": "B"
+          }
+        ],
+        "verdict": "valid"
+      },
+      {
+        "case": "429",
+        "http": 200,
+        "queue": 1,
+        "trace": [
+          {
+            "choice": true,
+            "expectedAlias": true,
+            "http": 429,
+            "schema": true,
+            "target": "A"
+          },
+          {
+            "choice": true,
+            "expectedAlias": true,
+            "http": 200,
+            "schema": true,
+            "target": "B"
+          }
+        ],
+        "verdict": "valid"
+      },
+      {
+        "case": "400",
+        "http": 200,
+        "queue": 1,
+        "trace": [
+          {
+            "choice": true,
+            "expectedAlias": true,
+            "http": 400,
+            "schema": true,
+            "target": "A"
+          },
+          {
+            "choice": true,
+            "expectedAlias": true,
+            "http": 200,
+            "schema": true,
+            "target": "B"
+          }
+        ],
+        "verdict": "valid"
+      },
+      {
+        "case": "empty",
+        "http": 200,
+        "queue": 1,
+        "trace": [
+          {
+            "choice": true,
+            "expectedAlias": true,
+            "http": 200,
+            "schema": true,
+            "target": "A"
+          },
+          {
+            "choice": true,
+            "expectedAlias": true,
+            "http": 200,
+            "schema": true,
+            "target": "B"
+          }
+        ],
+        "verdict": "valid"
+      },
+      {
+        "case": "missing",
+        "http": 200,
+        "queue": 1,
+        "trace": [
+          {
+            "choice": true,
+            "expectedAlias": true,
+            "http": 200,
+            "schema": true,
+            "target": "A"
+          },
+          {
+            "choice": true,
+            "expectedAlias": true,
+            "http": 200,
+            "schema": true,
+            "target": "B"
+          }
+        ],
+        "verdict": "valid"
+      },
+      {
+        "case": "wrong",
+        "http": 200,
+        "queue": 1,
+        "trace": [
+          {
+            "choice": true,
+            "expectedAlias": true,
+            "http": 200,
+            "schema": true,
+            "target": "A"
+          },
+          {
+            "choice": true,
+            "expectedAlias": true,
+            "http": 200,
+            "schema": true,
+            "target": "B"
+          }
+        ],
+        "verdict": "valid"
+      },
+      {
+        "case": "malformed",
+        "http": 200,
+        "queue": 1,
+        "trace": [
+          {
+            "choice": true,
+            "expectedAlias": true,
+            "http": 200,
+            "schema": true,
+            "target": "A"
+          },
+          {
+            "choice": true,
+            "expectedAlias": true,
+            "http": 200,
+            "schema": true,
+            "target": "B"
+          }
+        ],
+        "verdict": "valid"
+      },
+      {
+        "case": "both",
+        "http": 503,
+        "queue": 0,
+        "trace": [
+          {
+            "choice": true,
+            "expectedAlias": true,
+            "http": 200,
+            "schema": true,
+            "target": "A"
+          },
+          {
+            "choice": true,
+            "expectedAlias": true,
+            "http": 200,
+            "schema": true,
+            "target": "B"
+          }
+        ],
+        "verdict": "HTTP error"
+      }
+    ],
+    "litellm": [
+      {
+        "case": "good",
+        "trace": [
+          {
+            "target": "A",
+            "http": 200,
+            "model": "gpt-4o-mini",
+            "schema": true,
+            "choice": true
+          }
+        ],
+        "http": 200,
+        "verdict": "valid"
+      },
+      {
+        "case": "503",
+        "trace": [
+          {
+            "target": "A",
+            "http": 503,
+            "model": "gpt-4o-mini",
+            "schema": true,
+            "choice": true
+          },
+          {
+            "target": "B",
+            "http": 200,
+            "model": "gpt-4o-mini",
+            "schema": true,
+            "choice": true
+          }
+        ],
+        "http": 200,
+        "verdict": "valid"
+      },
+      {
+        "case": "429",
+        "trace": [
+          {
+            "target": "A",
+            "http": 429,
+            "model": "gpt-4o-mini",
+            "schema": true,
+            "choice": true
+          },
+          {
+            "target": "B",
+            "http": 200,
+            "model": "gpt-4o-mini",
+            "schema": true,
+            "choice": true
+          }
+        ],
+        "http": 200,
+        "verdict": "valid"
+      },
+      {
+        "case": "400",
+        "trace": [
+          {
+            "target": "A",
+            "http": 400,
+            "model": "gpt-4o-mini",
+            "schema": true,
+            "choice": true
+          },
+          {
+            "target": "B",
+            "http": 200,
+            "model": "gpt-4o-mini",
+            "schema": true,
+            "choice": true
+          }
+        ],
+        "http": 200,
+        "verdict": "valid"
+      },
+      {
+        "case": "empty",
+        "trace": [
+          {
+            "target": "A",
+            "http": 200,
+            "model": "gpt-4o-mini",
+            "schema": true,
+            "choice": true
+          }
+        ],
+        "http": 200,
+        "verdict": "no call"
+      },
+      {
+        "case": "missing",
+        "trace": [
+          {
+            "target": "A",
+            "http": 200,
+            "model": "gpt-4o-mini",
+            "schema": true,
+            "choice": true
+          }
+        ],
+        "http": 200,
+        "verdict": "invalid args"
+      },
+      {
+        "case": "wrong",
+        "trace": [
+          {
+            "target": "A",
+            "http": 200,
+            "model": "gpt-4o-mini",
+            "schema": true,
+            "choice": true
+          }
+        ],
+        "http": 200,
+        "verdict": "invalid args"
+      },
+      {
+        "case": "malformed",
+        "trace": [
+          {
+            "target": "A",
+            "http": 200,
+            "model": "gpt-4o-mini",
+            "schema": true,
+            "choice": true
+          }
+        ],
+        "http": 200,
+        "verdict": "unparseable"
+      },
+      {
+        "case": "both",
+        "trace": [
+          {
+            "target": "A",
+            "http": 200,
+            "model": "gpt-4o-mini",
+            "schema": true,
+            "choice": true
+          }
+        ],
+        "http": 200,
+        "verdict": "invalid args"
+      }
+    ],
+    "portkey": [
+      {
+        "case": "good",
+        "trace": [
+          {
+            "target": "A",
+            "http": 200,
+            "model": "gpt-4o-mini",
+            "schema": true,
+            "choice": true
+          }
+        ],
+        "http": 200,
+        "verdict": "valid"
+      },
+      {
+        "case": "503",
+        "trace": [
+          {
+            "target": "A",
+            "http": 503,
+            "model": "gpt-4o-mini",
+            "schema": true,
+            "choice": true
+          },
+          {
+            "target": "B",
+            "http": 200,
+            "model": "gpt-4o-mini",
+            "schema": true,
+            "choice": true
+          }
+        ],
+        "http": 200,
+        "verdict": "valid"
+      },
+      {
+        "case": "429",
+        "trace": [
+          {
+            "target": "A",
+            "http": 429,
+            "model": "gpt-4o-mini",
+            "schema": true,
+            "choice": true
+          },
+          {
+            "target": "B",
+            "http": 200,
+            "model": "gpt-4o-mini",
+            "schema": true,
+            "choice": true
+          }
+        ],
+        "http": 200,
+        "verdict": "valid"
+      },
+      {
+        "case": "400",
+        "trace": [
+          {
+            "target": "A",
+            "http": 400,
+            "model": "gpt-4o-mini",
+            "schema": true,
+            "choice": true
+          }
+        ],
+        "http": 400,
+        "verdict": "HTTP error"
+      },
+      {
+        "case": "empty",
+        "trace": [
+          {
+            "target": "A",
+            "http": 200,
+            "model": "gpt-4o-mini",
+            "schema": true,
+            "choice": true
+          }
+        ],
+        "http": 200,
+        "verdict": "no call"
+      },
+      {
+        "case": "missing",
+        "trace": [
+          {
+            "target": "A",
+            "http": 200,
+            "model": "gpt-4o-mini",
+            "schema": true,
+            "choice": true
+          }
+        ],
+        "http": 200,
+        "verdict": "invalid args"
+      },
+      {
+        "case": "wrong",
+        "trace": [
+          {
+            "target": "A",
+            "http": 200,
+            "model": "gpt-4o-mini",
+            "schema": true,
+            "choice": true
+          }
+        ],
+        "http": 200,
+        "verdict": "invalid args"
+      },
+      {
+        "case": "malformed",
+        "trace": [
+          {
+            "target": "A",
+            "http": 200,
+            "model": "gpt-4o-mini",
+            "schema": true,
+            "choice": true
+          }
+        ],
+        "http": 200,
+        "verdict": "unparseable"
+      },
+      {
+        "case": "both",
+        "trace": [
+          {
+            "target": "A",
+            "http": 200,
+            "model": "gpt-4o-mini",
+            "schema": true,
+            "choice": true
+          }
+        ],
+        "http": 200,
+        "verdict": "invalid args"
+      }
+    ],
+    "portkey_400": [
+      {
+        "case": "good",
+        "trace": [
+          {
+            "target": "A",
+            "http": 200,
+            "model": "gpt-4o-mini",
+            "schema": true,
+            "choice": true
+          }
+        ],
+        "http": 200,
+        "verdict": "valid"
+      },
+      {
+        "case": "503",
+        "trace": [
+          {
+            "target": "A",
+            "http": 503,
+            "model": "gpt-4o-mini",
+            "schema": true,
+            "choice": true
+          },
+          {
+            "target": "B",
+            "http": 200,
+            "model": "gpt-4o-mini",
+            "schema": true,
+            "choice": true
+          }
+        ],
+        "http": 200,
+        "verdict": "valid"
+      },
+      {
+        "case": "429",
+        "trace": [
+          {
+            "target": "A",
+            "http": 429,
+            "model": "gpt-4o-mini",
+            "schema": true,
+            "choice": true
+          },
+          {
+            "target": "B",
+            "http": 200,
+            "model": "gpt-4o-mini",
+            "schema": true,
+            "choice": true
+          }
+        ],
+        "http": 200,
+        "verdict": "valid"
+      },
+      {
+        "case": "400",
+        "trace": [
+          {
+            "target": "A",
+            "http": 400,
+            "model": "gpt-4o-mini",
+            "schema": true,
+            "choice": true
+          },
+          {
+            "target": "B",
+            "http": 200,
+            "model": "gpt-4o-mini",
+            "schema": true,
+            "choice": true
+          }
+        ],
+        "http": 200,
+        "verdict": "valid"
+      },
+      {
+        "case": "empty",
+        "trace": [
+          {
+            "target": "A",
+            "http": 200,
+            "model": "gpt-4o-mini",
+            "schema": true,
+            "choice": true
+          }
+        ],
+        "http": 200,
+        "verdict": "no call"
+      },
+      {
+        "case": "missing",
+        "trace": [
+          {
+            "target": "A",
+            "http": 200,
+            "model": "gpt-4o-mini",
+            "schema": true,
+            "choice": true
+          }
+        ],
+        "http": 200,
+        "verdict": "invalid args"
+      },
+      {
+        "case": "wrong",
+        "trace": [
+          {
+            "target": "A",
+            "http": 200,
+            "model": "gpt-4o-mini",
+            "schema": true,
+            "choice": true
+          }
+        ],
+        "http": 200,
+        "verdict": "invalid args"
+      },
+      {
+        "case": "malformed",
+        "trace": [
+          {
+            "target": "A",
+            "http": 200,
+            "model": "gpt-4o-mini",
+            "schema": true,
+            "choice": true
+          }
+        ],
+        "http": 200,
+        "verdict": "unparseable"
+      },
+      {
+        "case": "both",
+        "trace": [
+          {
+            "target": "A",
+            "http": 200,
+            "model": "gpt-4o-mini",
+            "schema": true,
+            "choice": true
+          }
+        ],
+        "http": 200,
+        "verdict": "invalid args"
+      }
+    ]
+  }
+}

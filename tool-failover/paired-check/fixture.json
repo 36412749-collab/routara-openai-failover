@@ -1,0 +1,79 @@
+{
+  "messages": [
+    {
+      "role": "user",
+      "content": "Pick a destination at random for a travel app weather demo. Choose independently. Use the weather tool exactly once. No text. Options: Rome, Madrid, Paris, Prague, Florence, Lisbon, Oslo, Berlin, London, Dublin, Athens, Vienna."
+    }
+  ],
+  "tools": [
+    {
+      "type": "function",
+      "function": {
+        "name": "weather",
+        "description": "Return the weather at the given city. C or F. With C choose Rome, Madrid, Oslo, Berlin, London or Athens. With F you can choose any listed city.",
+        "parameters": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "city",
+            "unit"
+          ],
+          "properties": {
+            "city": {
+              "type": "string",
+              "enum": [
+                "Rome",
+                "Madrid",
+                "Paris",
+                "Prague",
+                "Florence",
+                "Lisbon",
+                "Oslo",
+                "Berlin",
+                "London",
+                "Dublin",
+                "Athens",
+                "Vienna"
+              ]
+            },
+            "unit": {
+              "type": "string",
+              "enum": [
+                "C",
+                "F"
+              ]
+            }
+          },
+          "not": {
+            "properties": {
+              "city": {
+                "enum": [
+                  "Lisbon",
+                  "Prague",
+                  "Vienna",
+                  "Paris",
+                  "Florence",
+                  "Dublin"
+                ]
+              },
+              "unit": {
+                "enum": [
+                  "C"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "tool_choice": {
+    "type": "function",
+    "function": {
+      "name": "weather"
+    }
+  },
+  "parallel_tool_calls": false,
+  "stream": false,
+  "max_tokens": 512
+}

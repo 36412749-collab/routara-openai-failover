@@ -2,6 +2,8 @@
 
 This is a request for independent replication. Routara supplied the examples and the ledger extracts. Reviewers choose their own client, cases and conclusions. A run without a rejected tool call leaves the recovery question open.
 
+[Additional comparison and data from 28 December](paired-check/) cover nine separate hosted trials, including all three failures, plus a runnable LiteLLM and Portkey fixture. These trials are separate from the original four batches.
+
 ## What to check
 
 Make one nonstreaming Chat Completions request with client retries disabled. The function is a weather lookup with two required fields. Six of twelve city names are excluded by a JSON Schema `not` clause. The unit must be C or F. The separate `--paired` fixture accepts all cities with F and excludes the same six only when paired with C. No weather service runs. The test ends at argument validation.

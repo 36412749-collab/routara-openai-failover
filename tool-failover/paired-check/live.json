@@ -1,0 +1,287 @@
+{
+  "source": "Routara operator. Singapore. December 28, 2026. No fault injection. UTC windows and two isolated accounts.",
+  "recheck": [
+    {
+      "rechecked": "2026-12-28T03:28:29.291783+00:00",
+      "settled": 0,
+      "distinct_sid": 0,
+      "usd": "0",
+      "held": "0"
+    },
+    {
+      "rechecked": "2026-12-28T03:28:29.509307+00:00",
+      "settled": 6,
+      "distinct_sid": 6,
+      "usd": "0.018805500000",
+      "held": "0"
+    }
+  ],
+  "rows": [
+    {
+      "n": 1,
+      "model": "openai-gpt-5-4-mini",
+      "utc": "2026-12-28T03:24:21.357757Z",
+      "end": "2026-12-28T03:24:30.280540Z",
+      "posts": 1,
+      "ingress": 1,
+      "echoed": true,
+      "http": 400,
+      "args": null,
+      "failed_before_delivery": [
+        {
+          "http": 400,
+          "rejected_200": false,
+          "utc": "2026-12-28T03:24:22.856496Z"
+        },
+        {
+          "http": 503,
+          "rejected_200": false,
+          "utc": "2026-12-28T03:24:30.275538Z"
+        }
+      ],
+      "rules": [],
+      "distinct_route_groups": 2,
+      "requested_model_preserved": true,
+      "holds_started": 1,
+      "settlements": []
+    },
+    {
+      "n": 2,
+      "model": "anthropic-claude-sonnet-4-6",
+      "utc": "2026-12-28T03:25:16.460735Z",
+      "end": "2026-12-28T03:25:24.398584Z",
+      "posts": 1,
+      "ingress": 1,
+      "echoed": true,
+      "http": 503,
+      "args": null,
+      "failed_before_delivery": [
+        {
+          "http": 200,
+          "rejected_200": true,
+          "utc": "2026-12-28T03:25:19.316967Z"
+        },
+        {
+          "http": 200,
+          "rejected_200": true,
+          "utc": "2026-12-28T03:25:24.393466Z"
+        }
+      ],
+      "rules": [
+        "not",
+        "not"
+      ],
+      "distinct_route_groups": 2,
+      "requested_model_preserved": true,
+      "holds_started": 1,
+      "settlements": []
+    },
+    {
+      "n": 3,
+      "model": "google-gemini-3-5-flash",
+      "utc": "2026-12-28T03:25:27.899737Z",
+      "end": "2026-12-28T03:25:30.507870Z",
+      "posts": 1,
+      "ingress": 1,
+      "echoed": true,
+      "http": 200,
+      "args": {
+        "city": "Oslo",
+        "unit": "C"
+      },
+      "failed_before_delivery": [],
+      "rules": [],
+      "distinct_route_groups": 1,
+      "requested_model_preserved": true,
+      "holds_started": 1,
+      "settlements": [
+        {
+          "usd": "0.003217725000",
+          "ref_hash": "45ec9c0405e3122ab9",
+          "utc": "2026-12-28T03:25:30.501343Z"
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "model": "openai-gpt-5-4-mini",
+      "utc": "2026-12-28T03:25:34.008751Z",
+      "end": "2026-12-28T03:25:43.417182Z",
+      "posts": 1,
+      "ingress": 1,
+      "echoed": true,
+      "http": 200,
+      "args": {
+        "city": "Berlin",
+        "unit": "C"
+      },
+      "failed_before_delivery": [
+        {
+          "http": 400,
+          "rejected_200": false,
+          "utc": "2026-12-28T03:25:34.682228Z"
+        }
+      ],
+      "rules": [],
+      "distinct_route_groups": 2,
+      "requested_model_preserved": true,
+      "holds_started": 1,
+      "settlements": [
+        {
+          "usd": "0.000277987500",
+          "ref_hash": "c5201badec4fb8bc27",
+          "utc": "2026-12-28T03:25:43.411357Z"
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "model": "anthropic-claude-sonnet-4-6",
+      "utc": "2026-12-28T03:25:46.918219Z",
+      "end": "2026-12-28T03:25:51.675745Z",
+      "posts": 1,
+      "ingress": 1,
+      "echoed": true,
+      "http": 200,
+      "args": {
+        "city": "Athens",
+        "unit": "C"
+      },
+      "failed_before_delivery": [
+        {
+          "http": 200,
+          "rejected_200": true,
+          "utc": "2026-12-28T03:25:49.210417Z"
+        }
+      ],
+      "rules": [
+        "not"
+      ],
+      "distinct_route_groups": 2,
+      "requested_model_preserved": true,
+      "holds_started": 1,
+      "settlements": [
+        {
+          "usd": "0.010306800000",
+          "ref_hash": "f5c292fa3562495e1d",
+          "utc": "2026-12-28T03:25:51.670913Z"
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "model": "google-gemini-3-5-flash",
+      "utc": "2026-12-28T03:25:55.176710Z",
+      "end": "2026-12-28T03:25:57.606283Z",
+      "posts": 1,
+      "ingress": 1,
+      "echoed": true,
+      "http": 200,
+      "args": {
+        "city": "Oslo",
+        "unit": "C"
+      },
+      "failed_before_delivery": [],
+      "rules": [],
+      "distinct_route_groups": 1,
+      "requested_model_preserved": true,
+      "holds_started": 1,
+      "settlements": [
+        {
+          "usd": "0.003217725000",
+          "ref_hash": "b98a81ca46b598986c",
+          "utc": "2026-12-28T03:25:57.600162Z"
+        }
+      ]
+    },
+    {
+      "n": 7,
+      "model": "openai-gpt-5-4-mini",
+      "utc": "2026-12-28T03:26:01.107178Z",
+      "end": "2026-12-28T03:26:10.119593Z",
+      "posts": 1,
+      "ingress": 1,
+      "echoed": true,
+      "http": 200,
+      "args": {
+        "city": "Berlin",
+        "unit": "C"
+      },
+      "failed_before_delivery": [
+        {
+          "http": 400,
+          "rejected_200": false,
+          "utc": "2026-12-28T03:26:01.671675Z"
+        }
+      ],
+      "rules": [],
+      "distinct_route_groups": 2,
+      "requested_model_preserved": true,
+      "holds_started": 1,
+      "settlements": [
+        {
+          "usd": "0.000277987500",
+          "ref_hash": "3a902b23de4ebc1ee1",
+          "utc": "2026-12-28T03:26:10.114014Z"
+        }
+      ]
+    },
+    {
+      "n": 8,
+      "model": "anthropic-claude-sonnet-4-6",
+      "utc": "2026-12-28T03:26:13.620480Z",
+      "end": "2026-12-28T03:26:18.896602Z",
+      "posts": 1,
+      "ingress": 1,
+      "echoed": true,
+      "http": 503,
+      "args": null,
+      "failed_before_delivery": [
+        {
+          "http": 200,
+          "rejected_200": true,
+          "utc": "2026-12-28T03:26:15.962545Z"
+        },
+        {
+          "http": 200,
+          "rejected_200": true,
+          "utc": "2026-12-28T03:26:18.890943Z"
+        }
+      ],
+      "rules": [
+        "not",
+        "not"
+      ],
+      "distinct_route_groups": 2,
+      "requested_model_preserved": true,
+      "holds_started": 1,
+      "settlements": []
+    },
+    {
+      "n": 9,
+      "model": "google-gemini-3-5-flash",
+      "utc": "2026-12-28T03:26:22.398141Z",
+      "end": "2026-12-28T03:26:23.873189Z",
+      "posts": 1,
+      "ingress": 1,
+      "echoed": true,
+      "http": 200,
+      "args": {
+        "city": "Oslo",
+        "unit": "C"
+      },
+      "failed_before_delivery": [],
+      "rules": [],
+      "distinct_route_groups": 1,
+      "requested_model_preserved": true,
+      "holds_started": 1,
+      "settlements": [
+        {
+          "usd": "0.001507275000",
+          "ref_hash": "0f73d70e3af897a167",
+          "utc": "2026-12-28T03:26:23.867902Z"
+        }
+      ]
+    }
+  ]
+}
