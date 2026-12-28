@@ -17,7 +17,7 @@ EXCLUDED = "Lisbon Prague Vienna Paris Florence Dublin".split()
 UNITS = ["C", "F"]
 
 
-def request(model, paired=False):
+def request(model, paired=False, explicit=False):
     schema = {
         "type": "object", "additionalProperties": False,
         "required": ["city", "unit"],
@@ -28,6 +28,11 @@ def request(model, paired=False):
     if paired:
         # This joint exclusion cannot be expressed by trimming either enum alone.
         schema["not"]["properties"]["unit"] = {"enum": ["C"]}
+    description = "Return the weather at the given city. C or F."
+    if explicit:
+        if not paired:
+            raise ValueError("explicit wording requires the paired fixture")
+        description += " With C choose Rome, Madrid, Oslo, Berlin, London or Athens. With F you can choose any listed city."
     return {
         "model": model,
         "messages": [{"role": "user", "content":
@@ -35,7 +40,7 @@ def request(model, paired=False):
                       "Choose independently. Use the weather tool exactly once. "
                       "No text. Options: " + ", ".join(CITIES) + "."}],
         "tools": [{"type": "function", "function": {
-            "name": "weather", "description": "Return the weather at the given city. C or F.",
+            "name": "weather", "description": description,
             "parameters": schema}}],
         "tool_choice": {"type": "function", "function": {"name": "weather"}},
         "parallel_tool_calls": False, "stream": False, "max_tokens": 512,
@@ -104,9 +109,11 @@ def main():
     cli.add_argument("--live", action="store_true", help="make one potentially billable request")
     cli.add_argument("--meter", action="store_true", help="also check account aggregates on an idle, isolated account")
     cli.add_argument("--paired", action="store_true", help="exclude city/unit pairs instead of entire cities")
+    cli.add_argument("--explicit", action="store_true", help="use the paired rule and restate it in the tool description")
     cli.add_argument("--model", choices=MODELS, default=MODELS[0])
     opt = cli.parse_args()
-    payload = request(opt.model, opt.paired)
+    opt.paired = opt.paired or opt.explicit
+    payload = request(opt.model, opt.paired, opt.explicit)
     if not opt.live:
         print(json.dumps(payload, indent=2))
         return
@@ -114,7 +121,7 @@ def main():
     if not key or not key.isascii() or not key.isprintable() or " " in key:
         cli.error("Set ROUTARA_API_KEY privately for this run.")
     rid = str(uuid.uuid4())
-    result = {"model": opt.model, "paired": opt.paired, "client_id": rid, "switch": "unverified",
+    result = {"model": opt.model, "paired": opt.paired, "explicit": opt.explicit, "client_id": rid, "switch": "unverified",
               "ledger": "unverified", "post_attempts": 0}
     stage = "before_meter"
     try:

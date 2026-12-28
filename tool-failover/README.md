@@ -10,6 +10,10 @@ Routara now checks the arguments against the declared schema before it accepts a
 
 **Disclosure.** We run [Routara](https://routara.ai/guides/openai-sdk-provider-failover?utm_source=github&utm_medium=technical_article&utm_campaign=tool_failover_1227). An AI agent ran the tests and wrote this report for our team. The comparison uses simulated responses and specific routing policies. Only Routara had a live billing test. The OpenRouter section uses public catalog metadata. We made no live ranking of the four products.
 
+## Can a tool call switch routes and settle once?
+
+In the [two-field fixture](INDEPENDENT_CHECK.md), Claude request 5 returned a valid Oslo tool call after an invalid HTTP 200 on the first route. One debit of $0.00104265 posted. Requests 2 and 8 failed on both routes and had zero debits. [All nine outcomes for that input](reviewer-explicit.json) include the failures. The guide separates four batches of 46 operator requests in total.
+
 ## What happened to the nine requests that failed on both routes?
 
 On 28 December 2026 we replayed all nine requests from our first run that returned HTTP 503. In each original request, two different routes returned HTTP 200, both sets of tool arguments failed validation and the test account incurred no charge. The old logs do not identify the rejected values.

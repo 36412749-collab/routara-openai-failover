@@ -40,6 +40,16 @@ The first command defaults to `openai-gpt-5-4-mini`. Save **all** results. Pick 
 2. With an operator-provided test key, return the UTC window and request UUID privately. Never share credentials. Request the ingress count, original model route, failed statuses and rejection rules, delivery state, distinct route groups, final charge rows and outstanding holds. We can compare the dedicated ledger and gateway logs. The UUID is not present in every internal log. Overlapping traffic or ambiguous matches must be marked inconclusive.
 3. Publish client observations and operator evidence separately. This public API fixture cannot force any particular upstream failure. A replay with no failures can show prevention only.
 
+## Check one switch and one debit
+
+In [request 5 of the explicit-description run](reviewer-explicit.json) the client sent one POST for Claude Sonnet 4.6. Route A returned HTTP 200 and supplied an argument pair rejected by the original schema. No output had been committed. A second configured route for the requested model produced Oslo and C. The client received a valid call. One posted debit was **$0.00104265**. Requests 2 and 8 in this same file returned 503 with no posted debit after two rejections each. The operator did not retain the invalid argument values.
+
+To try the same input, run the following once with a private, capped test key. The outcome can vary. Keep your own observations even when there is no switch.
+
+~~~sh
+python3 -B reviewer.py --live --explicit --model anthropic-claude-sonnet-4-6
+~~~
+
 ## Samples and limits
 
 Singapore, December 28, 2026. Routara ran the requests on separate internal test accounts. Each line in the data represents one POST. All settled amounts refer to the test account ledger, in USD.
@@ -49,8 +59,11 @@ Singapore, December 28, 2026. Routara ran the requests on separate internal test
 | [City exclusion, original](reviewer-traces.json) | 14 | 1 | 3 | 0 | 10 | 4 | 0.002660175000 |
 | [Same bodies in the same order after the fix](reviewer-replay.json) | 14 | 14 | 0 | 0 | 0 | 14 | 0.031127512500 |
 | [Joint city and unit exclusion](reviewer-paired.json) | 9 | 0 | 3 | 0 | 6 | 3 | 0.000777262500 |
+| [Same joint rule, explicit wording](reviewer-explicit.json) | 9 | 3 | 3 | 1 | 2 | 7 | 0.010461937500 |
 
-The three initial GPT cases began with upstream 400 errors. The ten initial client 503s were split evenly across Claude and Gemini. Each had two upstream 200s, two schema rejections under `not`, and zero posted charges. The gateway now reduces a constrained city list before forwarding the request when the other required fields are independent string enums. It still validates the reply against the original schema. The direct replay tests prevention. The joint rule remains a stress case. Its three GPT requests switched after an upstream 400. Six Claude and Gemini requests ended in a 503 with no charge. All six had a rejected first call, and five had a second recorded schema rejection. For request 8 the second 200 was unusable but its reason was unclassified. No invalid-argument recovery occurred in these three batches.
+The three initial GPT cases began with upstream 400 errors. The ten initial client 503s were split evenly across Claude and Gemini. Each had two upstream 200s, two schema rejections under `not`, and zero posted charges. The gateway now reduces a constrained city list before forwarding the request when the other required fields are independent string enums. It still validates the reply against the original schema. The direct replay tests prevention. The joint rule remains a stress case. Its three GPT requests switched after an upstream 400. Six Claude and Gemini requests ended in a 503 with no charge. All six had a rejected first call, and five had a second recorded schema rejection. For request 8 the second 200 was unusable but its reason was unclassified. No invalid-argument recovery occurred in those first three batches.
+
+The fourth batch kept the joint schema and model order. Only the client-supplied function description changed to spell out the allowed combinations. All three GPT requests recovered after an upstream 400. Gemini had three direct successes. Claude had one invalid-argument recovery and two failures. This small sequential comparison cannot isolate the effect of wording. The extra wording is an optional input, with no change to the deployed gateway between batches three and four.
 
 The [earlier three-model case](three-models.json) documents six examples of invalid arguments followed by a successful second route, alongside failures. That case used different inputs and includes streaming. [The earlier verification script](verify_three.py) covers it separately.
 

@@ -17,7 +17,8 @@ def validate(evidence):
     counts = Counter()
     refs = set()
     total = Decimal(0)
-    paired = evidence.get("fixture") == "paired"
+    explicit = evidence.get("fixture") == "explicit"
+    paired = explicit or evidence.get("fixture") == "paired"
     rows = evidence["requests"]
     require(len(rows) == evidence["count"] and len(rows) > 0, "request total")
     for n, item in enumerate(rows, 1):
@@ -25,7 +26,7 @@ def validate(evidence):
         bill = item["settlements"]
         resp = item["client"]
         require(item["n"] == n and item["model"] in MODELS, n)
-        digest = hashlib.sha256(json.dumps(request(item["model"], paired)).encode()).hexdigest()
+        digest = hashlib.sha256(json.dumps(request(item["model"], paired, explicit)).encode()).hexdigest()
         require(item["request_body_sha256"] == digest, n)
         require(item["ingress"] == 1 and item["holds"] == 1 and item["all_same_model_route_ids"] is True, n)
         groups = [x["group"] for x in checks] + [x["group"] for x in bill]
@@ -78,4 +79,8 @@ if __name__ == "__main__":
     joint = read("reviewer-paired.json")
     require(joint["fixture"] == "paired", "paired fixture")
     outcome["paired"] = validate(joint)
+    last = read("reviewer-explicit.json")
+    require(last["fixture"] == "explicit", "explicit fixture")
+    outcome["explicit"] = validate(last)
+    require([r["model"] for r in joint["requests"]] == [r["model"] for r in last["requests"]], "matched model order")
     print(json.dumps(outcome, sort_keys=True))
