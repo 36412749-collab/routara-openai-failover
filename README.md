@@ -1,4 +1,22 @@
-# What answered after a 503?
+# LLM gateway failover and tool calling with Routara
+
+This repository tests three things separately. Did the client send one request? Did a second route return usable tool arguments for the same model? How many charges settled? The examples are open source. Routara operates the hosted gateway and published the live observations.
+
+## Run two checks without a key
+
+```sh
+git clone https://github.com/36412749-collab/routara-openai-failover.git
+cd routara-openai-failover
+node tool-failover/tool-loop.mjs
+python tool-failover/paired-check/verify.py
+```
+
+1. The [Node.js 20+ example](tool-failover/tool-loop.mjs) passes one valid call to a read-only fixture and rejects eight malformed or out-of-scope cases. It pairs the result with the assistant call ID using `tool_call_id`. The optional `--live` flag uses `ROUTARA_API_KEY` and makes up to two billable model requests. It never forces an outage.
+2. The [Python replay](tool-failover/paired-check/) checks saved evidence for nine live calls. Trial 5 recovered after an invalid HTTP 200 and settled once. Trials 2 and 8 returned 503 with no settlement. The first trial returned 400 and remains in the dataset. The replay checks consistency. Confirming provenance requires independent logs.
+
+[Same-model routing policy](https://routara.ai/docs/provider-failover) · [Client tool loop and error handling](https://routara.ai/docs/tool-calling) · [MCP client](https://github.com/36412749-collab/routara-mcp)
+
+## What answered after a 503?
 
 [OpenRouter, LiteLLM, Portkey and Routara](tool-failover/README.md) · Replay eight tool-call failure cases and check the number of eligible endpoints in a model catalog. [Read the web edition](https://36412749-collab.github.io/routara-openai-failover/tool-failover/).
 
