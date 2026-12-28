@@ -1,0 +1,370 @@
+{
+  "date_utc": "2026-12-28",
+  "operator": "Routara",
+  "transport": "Nonstreaming Chat Completions",
+  "count": 14,
+  "outcomes": {
+    "direct": 14
+  },
+  "notes": "All attempts in this isolated batch. A and B are different configured routing groups within a request. Internal observations are from the operator. The HTTP status shown for a failed route comes from gateway logs. No raw rejected arguments or upstream identities are disclosed. Settlement references are truncated digests. A request body hash uses Python json.dumps on the fixture.",
+  "ledger": {
+    "posted": 14,
+    "distinct_settlements": 14,
+    "settled_usd": "0.031127512500",
+    "opening_usd": "0.15",
+    "closing_usd": "0.1188724875",
+    "frozen_usd": "0"
+  },
+  "requests": [
+    {
+      "n": 1,
+      "model": "openai-gpt-5-4-mini",
+      "request_body_sha256": "4fe57a55a9ebcb80e8a444aa98505627831ee420c74248b84423dfd11e5d92bc",
+      "ingress": 1,
+      "all_same_model_route_ids": true,
+      "unsuccessful": [],
+      "client": {
+        "status": 200,
+        "validated_arguments": {
+          "city": "Berlin",
+          "unit": "C"
+        }
+      },
+      "holds": 1,
+      "reconciles": 1,
+      "settlements": [
+        {
+          "group": "A",
+          "reference": "9178a285f22d09ce63",
+          "usd": "0.000262237500"
+        }
+      ],
+      "outcome": "direct"
+    },
+    {
+      "n": 2,
+      "model": "openai-gpt-5-4-mini",
+      "request_body_sha256": "4fe57a55a9ebcb80e8a444aa98505627831ee420c74248b84423dfd11e5d92bc",
+      "ingress": 1,
+      "all_same_model_route_ids": true,
+      "unsuccessful": [],
+      "client": {
+        "status": 200,
+        "validated_arguments": {
+          "city": "Rome",
+          "unit": "C"
+        }
+      },
+      "holds": 1,
+      "reconciles": 1,
+      "settlements": [
+        {
+          "group": "A",
+          "reference": "21a3ca6bba1063602d",
+          "usd": "0.000262237500"
+        }
+      ],
+      "outcome": "direct"
+    },
+    {
+      "n": 3,
+      "model": "openai-gpt-5-4-mini",
+      "request_body_sha256": "4fe57a55a9ebcb80e8a444aa98505627831ee420c74248b84423dfd11e5d92bc",
+      "ingress": 1,
+      "all_same_model_route_ids": true,
+      "unsuccessful": [],
+      "client": {
+        "status": 200,
+        "validated_arguments": {
+          "city": "London",
+          "unit": "C"
+        }
+      },
+      "holds": 1,
+      "reconciles": 1,
+      "settlements": [
+        {
+          "group": "A",
+          "reference": "7dcc6de44f5e7430a7",
+          "usd": "0.000262237500"
+        }
+      ],
+      "outcome": "direct"
+    },
+    {
+      "n": 4,
+      "model": "anthropic-claude-sonnet-4-6",
+      "request_body_sha256": "6788be3f02de7dfa00b8d59977551e17be3a38ef906090f415abce38f5810a0e",
+      "ingress": 1,
+      "all_same_model_route_ids": true,
+      "unsuccessful": [],
+      "client": {
+        "status": 200,
+        "validated_arguments": {
+          "city": "Oslo",
+          "unit": "C"
+        }
+      },
+      "holds": 1,
+      "reconciles": 1,
+      "settlements": [
+        {
+          "group": "A",
+          "reference": "d834848b46ae6251c1",
+          "usd": "0.003178350000"
+        }
+      ],
+      "outcome": "direct"
+    },
+    {
+      "n": 5,
+      "model": "google-gemini-3-5-flash",
+      "request_body_sha256": "cfb1fd4a72820e41f9c809569a643f7782369a9616088bfa25e523ddbe350e55",
+      "ingress": 1,
+      "all_same_model_route_ids": true,
+      "unsuccessful": [],
+      "client": {
+        "status": 200,
+        "validated_arguments": {
+          "city": "Madrid",
+          "unit": "C"
+        }
+      },
+      "holds": 1,
+      "reconciles": 1,
+      "settlements": [
+        {
+          "group": "A",
+          "reference": "ff30972caf5afcdf8a",
+          "usd": "0.002140425000"
+        }
+      ],
+      "outcome": "direct"
+    },
+    {
+      "n": 6,
+      "model": "anthropic-claude-sonnet-4-6",
+      "request_body_sha256": "6788be3f02de7dfa00b8d59977551e17be3a38ef906090f415abce38f5810a0e",
+      "ingress": 1,
+      "all_same_model_route_ids": true,
+      "unsuccessful": [],
+      "client": {
+        "status": 200,
+        "validated_arguments": {
+          "city": "Oslo",
+          "unit": "C"
+        }
+      },
+      "holds": 1,
+      "reconciles": 1,
+      "settlements": [
+        {
+          "group": "A",
+          "reference": "3fae2d66fa4306bf8b",
+          "usd": "0.003178350000"
+        }
+      ],
+      "outcome": "direct"
+    },
+    {
+      "n": 7,
+      "model": "google-gemini-3-5-flash",
+      "request_body_sha256": "cfb1fd4a72820e41f9c809569a643f7782369a9616088bfa25e523ddbe350e55",
+      "ingress": 1,
+      "all_same_model_route_ids": true,
+      "unsuccessful": [],
+      "client": {
+        "status": 200,
+        "validated_arguments": {
+          "city": "Oslo",
+          "unit": "C"
+        }
+      },
+      "holds": 1,
+      "reconciles": 1,
+      "settlements": [
+        {
+          "group": "A",
+          "reference": "722d240485bb99088a",
+          "usd": "0.002357775000"
+        }
+      ],
+      "outcome": "direct"
+    },
+    {
+      "n": 8,
+      "model": "google-gemini-3-5-flash",
+      "request_body_sha256": "cfb1fd4a72820e41f9c809569a643f7782369a9616088bfa25e523ddbe350e55",
+      "ingress": 1,
+      "all_same_model_route_ids": true,
+      "unsuccessful": [],
+      "client": {
+        "status": 200,
+        "validated_arguments": {
+          "city": "Berlin",
+          "unit": "C"
+        }
+      },
+      "holds": 1,
+      "reconciles": 1,
+      "settlements": [
+        {
+          "group": "A",
+          "reference": "f617e8bdbbb4a9928b",
+          "usd": "0.002764125000"
+        }
+      ],
+      "outcome": "direct"
+    },
+    {
+      "n": 9,
+      "model": "anthropic-claude-sonnet-4-6",
+      "request_body_sha256": "6788be3f02de7dfa00b8d59977551e17be3a38ef906090f415abce38f5810a0e",
+      "ingress": 1,
+      "all_same_model_route_ids": true,
+      "unsuccessful": [],
+      "client": {
+        "status": 200,
+        "validated_arguments": {
+          "city": "Oslo",
+          "unit": "C"
+        }
+      },
+      "holds": 1,
+      "reconciles": 1,
+      "settlements": [
+        {
+          "group": "A",
+          "reference": "0de991fef09f213443",
+          "usd": "0.003178350000"
+        }
+      ],
+      "outcome": "direct"
+    },
+    {
+      "n": 10,
+      "model": "google-gemini-3-5-flash",
+      "request_body_sha256": "cfb1fd4a72820e41f9c809569a643f7782369a9616088bfa25e523ddbe350e55",
+      "ingress": 1,
+      "all_same_model_route_ids": true,
+      "unsuccessful": [],
+      "client": {
+        "status": 200,
+        "validated_arguments": {
+          "city": "Athens",
+          "unit": "C"
+        }
+      },
+      "holds": 1,
+      "reconciles": 1,
+      "settlements": [
+        {
+          "group": "A",
+          "reference": "f23e04523ceb1f1ead",
+          "usd": "0.002811375000"
+        }
+      ],
+      "outcome": "direct"
+    },
+    {
+      "n": 11,
+      "model": "anthropic-claude-sonnet-4-6",
+      "request_body_sha256": "6788be3f02de7dfa00b8d59977551e17be3a38ef906090f415abce38f5810a0e",
+      "ingress": 1,
+      "all_same_model_route_ids": true,
+      "unsuccessful": [],
+      "client": {
+        "status": 200,
+        "validated_arguments": {
+          "city": "Oslo",
+          "unit": "C"
+        }
+      },
+      "holds": 1,
+      "reconciles": 1,
+      "settlements": [
+        {
+          "group": "A",
+          "reference": "436245aa75e4d2f323",
+          "usd": "0.003178350000"
+        }
+      ],
+      "outcome": "direct"
+    },
+    {
+      "n": 12,
+      "model": "google-gemini-3-5-flash",
+      "request_body_sha256": "cfb1fd4a72820e41f9c809569a643f7782369a9616088bfa25e523ddbe350e55",
+      "ingress": 1,
+      "all_same_model_route_ids": true,
+      "unsuccessful": [],
+      "client": {
+        "status": 200,
+        "validated_arguments": {
+          "city": "Berlin",
+          "unit": "C"
+        }
+      },
+      "holds": 1,
+      "reconciles": 1,
+      "settlements": [
+        {
+          "group": "A",
+          "reference": "1ee72189314c9cf503",
+          "usd": "0.002216025000"
+        }
+      ],
+      "outcome": "direct"
+    },
+    {
+      "n": 13,
+      "model": "anthropic-claude-sonnet-4-6",
+      "request_body_sha256": "6788be3f02de7dfa00b8d59977551e17be3a38ef906090f415abce38f5810a0e",
+      "ingress": 1,
+      "all_same_model_route_ids": true,
+      "unsuccessful": [],
+      "client": {
+        "status": 200,
+        "validated_arguments": {
+          "city": "Oslo",
+          "unit": "C"
+        }
+      },
+      "holds": 1,
+      "reconciles": 1,
+      "settlements": [
+        {
+          "group": "A",
+          "reference": "bc0ad0615c5a358a7c",
+          "usd": "0.003178350000"
+        }
+      ],
+      "outcome": "direct"
+    },
+    {
+      "n": 14,
+      "model": "google-gemini-3-5-flash",
+      "request_body_sha256": "cfb1fd4a72820e41f9c809569a643f7782369a9616088bfa25e523ddbe350e55",
+      "ingress": 1,
+      "all_same_model_route_ids": true,
+      "unsuccessful": [],
+      "client": {
+        "status": 200,
+        "validated_arguments": {
+          "city": "Madrid",
+          "unit": "C"
+        }
+      },
+      "holds": 1,
+      "reconciles": 1,
+      "settlements": [
+        {
+          "group": "A",
+          "reference": "aa7db2a7ad47b54427",
+          "usd": "0.002159325000"
+        }
+      ],
+      "outcome": "direct"
+    }
+  ]
+}

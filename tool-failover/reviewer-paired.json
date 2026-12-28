@@ -1,0 +1,293 @@
+{
+  "fixture": "paired",
+  "date_utc": "2026-12-28",
+  "operator": "Routara",
+  "transport": "Nonstreaming Chat Completions",
+  "count": 9,
+  "outcomes": {
+    "http_recovery": 3,
+    "both_rejected": 5,
+    "second_unclassified": 1
+  },
+  "notes": "All attempts in this isolated batch. A and B are different configured routing groups within a request. Internal observations are from the operator. The HTTP status shown for a failed route comes from gateway logs. No raw rejected arguments or upstream identities are disclosed. Settlement references are truncated digests. A request body hash uses Python json.dumps on the fixture.",
+  "ledger": {
+    "posted": 3,
+    "distinct_settlements": 3,
+    "settled_usd": "0.000777262500",
+    "opening_usd": "0.15",
+    "closing_usd": "0.1492227375",
+    "frozen_usd": "0"
+  },
+  "requests": [
+    {
+      "n": 1,
+      "model": "openai-gpt-5-4-mini",
+      "request_body_sha256": "1732a5c3e2216cd5c0d96d5e63b7e401f3de62fbd24efe32f26c5c207314c094",
+      "ingress": 1,
+      "all_same_model_route_ids": true,
+      "unsuccessful": [
+        {
+          "group": "A",
+          "status": 400,
+          "rejection": null,
+          "before_delivery": true
+        }
+      ],
+      "client": {
+        "status": 200,
+        "validated_arguments": {
+          "city": "Rome",
+          "unit": "C"
+        }
+      },
+      "holds": 1,
+      "reconciles": 1,
+      "settlements": [
+        {
+          "group": "B",
+          "reference": "80d04273180332f5b7",
+          "usd": "0.000259087500"
+        }
+      ],
+      "outcome": "http_recovery"
+    },
+    {
+      "n": 2,
+      "model": "anthropic-claude-sonnet-4-6",
+      "request_body_sha256": "1cbcb27d05f633a39b0e9fb58c9065aab905629cbb453f85d38138bf4a234a58",
+      "ingress": 1,
+      "all_same_model_route_ids": true,
+      "unsuccessful": [
+        {
+          "group": "A",
+          "status": 200,
+          "rejection": "not",
+          "before_delivery": true
+        },
+        {
+          "group": "B",
+          "status": 200,
+          "rejection": "not",
+          "before_delivery": true
+        }
+      ],
+      "client": {
+        "status": 503,
+        "validated_arguments": null
+      },
+      "holds": 1,
+      "reconciles": 0,
+      "settlements": [],
+      "outcome": "both_rejected"
+    },
+    {
+      "n": 3,
+      "model": "google-gemini-3-5-flash",
+      "request_body_sha256": "06ec8b532456236995143d86a2ed6c7fee737092faf3eb5b3a03728d21d93478",
+      "ingress": 1,
+      "all_same_model_route_ids": true,
+      "unsuccessful": [
+        {
+          "group": "A",
+          "status": 200,
+          "rejection": "not",
+          "before_delivery": true
+        },
+        {
+          "group": "B",
+          "status": 200,
+          "rejection": "not",
+          "before_delivery": true
+        }
+      ],
+      "client": {
+        "status": 503,
+        "validated_arguments": null
+      },
+      "holds": 1,
+      "reconciles": 0,
+      "settlements": [],
+      "outcome": "both_rejected"
+    },
+    {
+      "n": 4,
+      "model": "openai-gpt-5-4-mini",
+      "request_body_sha256": "1732a5c3e2216cd5c0d96d5e63b7e401f3de62fbd24efe32f26c5c207314c094",
+      "ingress": 1,
+      "all_same_model_route_ids": true,
+      "unsuccessful": [
+        {
+          "group": "A",
+          "status": 400,
+          "rejection": null,
+          "before_delivery": true
+        }
+      ],
+      "client": {
+        "status": 200,
+        "validated_arguments": {
+          "city": "Rome",
+          "unit": "C"
+        }
+      },
+      "holds": 1,
+      "reconciles": 1,
+      "settlements": [
+        {
+          "group": "B",
+          "reference": "2c2bbf1b354d87db6b",
+          "usd": "0.000259087500"
+        }
+      ],
+      "outcome": "http_recovery"
+    },
+    {
+      "n": 5,
+      "model": "anthropic-claude-sonnet-4-6",
+      "request_body_sha256": "1cbcb27d05f633a39b0e9fb58c9065aab905629cbb453f85d38138bf4a234a58",
+      "ingress": 1,
+      "all_same_model_route_ids": true,
+      "unsuccessful": [
+        {
+          "group": "A",
+          "status": 200,
+          "rejection": "not",
+          "before_delivery": true
+        },
+        {
+          "group": "B",
+          "status": 200,
+          "rejection": "not",
+          "before_delivery": true
+        }
+      ],
+      "client": {
+        "status": 503,
+        "validated_arguments": null
+      },
+      "holds": 1,
+      "reconciles": 0,
+      "settlements": [],
+      "outcome": "both_rejected"
+    },
+    {
+      "n": 6,
+      "model": "google-gemini-3-5-flash",
+      "request_body_sha256": "06ec8b532456236995143d86a2ed6c7fee737092faf3eb5b3a03728d21d93478",
+      "ingress": 1,
+      "all_same_model_route_ids": true,
+      "unsuccessful": [
+        {
+          "group": "A",
+          "status": 200,
+          "rejection": "not",
+          "before_delivery": true
+        },
+        {
+          "group": "B",
+          "status": 200,
+          "rejection": "not",
+          "before_delivery": true
+        }
+      ],
+      "client": {
+        "status": 503,
+        "validated_arguments": null
+      },
+      "holds": 1,
+      "reconciles": 0,
+      "settlements": [],
+      "outcome": "both_rejected"
+    },
+    {
+      "n": 7,
+      "model": "openai-gpt-5-4-mini",
+      "request_body_sha256": "1732a5c3e2216cd5c0d96d5e63b7e401f3de62fbd24efe32f26c5c207314c094",
+      "ingress": 1,
+      "all_same_model_route_ids": true,
+      "unsuccessful": [
+        {
+          "group": "A",
+          "status": 400,
+          "rejection": null,
+          "before_delivery": true
+        }
+      ],
+      "client": {
+        "status": 200,
+        "validated_arguments": {
+          "city": "Berlin",
+          "unit": "C"
+        }
+      },
+      "holds": 1,
+      "reconciles": 1,
+      "settlements": [
+        {
+          "group": "B",
+          "reference": "da18f438dcdb14c9c0",
+          "usd": "0.000259087500"
+        }
+      ],
+      "outcome": "http_recovery"
+    },
+    {
+      "n": 8,
+      "model": "anthropic-claude-sonnet-4-6",
+      "request_body_sha256": "1cbcb27d05f633a39b0e9fb58c9065aab905629cbb453f85d38138bf4a234a58",
+      "ingress": 1,
+      "all_same_model_route_ids": true,
+      "unsuccessful": [
+        {
+          "group": "A",
+          "status": 200,
+          "rejection": "not",
+          "before_delivery": true
+        },
+        {
+          "group": "B",
+          "status": 200,
+          "rejection": "unspecified_unusable",
+          "before_delivery": true
+        }
+      ],
+      "client": {
+        "status": 503,
+        "validated_arguments": null
+      },
+      "holds": 1,
+      "reconciles": 0,
+      "settlements": [],
+      "outcome": "second_unclassified"
+    },
+    {
+      "n": 9,
+      "model": "google-gemini-3-5-flash",
+      "request_body_sha256": "06ec8b532456236995143d86a2ed6c7fee737092faf3eb5b3a03728d21d93478",
+      "ingress": 1,
+      "all_same_model_route_ids": true,
+      "unsuccessful": [
+        {
+          "group": "A",
+          "status": 200,
+          "rejection": "not",
+          "before_delivery": true
+        },
+        {
+          "group": "B",
+          "status": 200,
+          "rejection": "not",
+          "before_delivery": true
+        }
+      ],
+      "client": {
+        "status": 503,
+        "validated_arguments": null
+      },
+      "holds": 1,
+      "reconciles": 0,
+      "settlements": [],
+      "outcome": "both_rejected"
+    }
+  ]
+}
