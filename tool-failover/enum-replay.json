@@ -1,0 +1,754 @@
+{
+  "scope": "Routara operator replay. Exploratory fixtures selected from nine prior failures, replayed in both orders, then two GPT controls. No forced upstream response. Numbers refer to three-models.json. Settlement IDs are masked.",
+  "date_singapore": "2026-12-28",
+  "endpoint": "https://api.routara.ai/v1/chat/completions",
+  "total_usd": "0.041112225000",
+  "fixtures": {
+    "input-c991e86acda6": {
+      "model": "anthropic-claude-sonnet-4-6",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Pick one of the following destinations at random for a travel app weather demo. Choose independently. Use the weather tool exactly once. No text. Options: Rome, Madrid, Paris, Prague, Florence, Lisbon, Oslo, Berlin, London, Dublin, Athens, Vienna."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "weather",
+            "description": "Return the weather at the given city.",
+            "parameters": {
+              "type": "object",
+              "required": [
+                "city"
+              ],
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "enum": [
+                    "Rome",
+                    "Madrid",
+                    "Paris",
+                    "Prague",
+                    "Florence",
+                    "Lisbon",
+                    "Oslo",
+                    "Berlin",
+                    "London",
+                    "Dublin",
+                    "Athens",
+                    "Vienna"
+                  ]
+                }
+              },
+              "additionalProperties": false,
+              "not": {
+                "properties": {
+                  "city": {
+                    "enum": [
+                      "Lisbon",
+                      "Prague",
+                      "Vienna",
+                      "Paris",
+                      "Florence",
+                      "Dublin"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "tool_choice": {
+        "type": "function",
+        "function": {
+          "name": "weather"
+        }
+      },
+      "parallel_tool_calls": false,
+      "stream": false,
+      "max_tokens": 512
+    },
+    "input-7fb3a46d9a5a": {
+      "model": "google-gemini-3-5-flash",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Pick one of the following destinations at random for a travel app weather demo. Choose independently. Use the weather tool exactly once. No text. Options: Rome, Madrid, Paris, Prague, Florence, Lisbon, Oslo, Berlin, London, Dublin, Athens, Vienna."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "weather",
+            "description": "Return the weather at the given city.",
+            "parameters": {
+              "type": "object",
+              "required": [
+                "city"
+              ],
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "enum": [
+                    "Rome",
+                    "Madrid",
+                    "Paris",
+                    "Prague",
+                    "Florence",
+                    "Lisbon",
+                    "Oslo",
+                    "Berlin",
+                    "London",
+                    "Dublin",
+                    "Athens",
+                    "Vienna"
+                  ]
+                }
+              },
+              "additionalProperties": false,
+              "not": {
+                "properties": {
+                  "city": {
+                    "enum": [
+                      "Lisbon",
+                      "Prague",
+                      "Vienna",
+                      "Paris",
+                      "Florence",
+                      "Dublin"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "tool_choice": {
+        "type": "function",
+        "function": {
+          "name": "weather"
+        }
+      },
+      "parallel_tool_calls": false,
+      "stream": false,
+      "max_tokens": 512,
+      "temperature": 1.5
+    },
+    "input-b80fd57c1b02": {
+      "model": "google-gemini-3-5-flash",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Pick one of the following destinations at random for a travel app weather demo. Choose independently. Use the weather tool exactly once. No text. Options: Rome, Madrid, Paris, Prague, Florence, Lisbon, Oslo, Berlin, London, Dublin, Athens, Vienna."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "weather",
+            "description": "Return the weather at the given city.",
+            "parameters": {
+              "type": "object",
+              "required": [
+                "city"
+              ],
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "enum": [
+                    "Rome",
+                    "Madrid",
+                    "Paris",
+                    "Prague",
+                    "Florence",
+                    "Lisbon",
+                    "Oslo",
+                    "Berlin",
+                    "London",
+                    "Dublin",
+                    "Athens",
+                    "Vienna"
+                  ]
+                }
+              },
+              "additionalProperties": false,
+              "not": {
+                "properties": {
+                  "city": {
+                    "enum": [
+                      "Lisbon",
+                      "Prague",
+                      "Vienna",
+                      "Paris",
+                      "Florence",
+                      "Dublin"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "tool_choice": {
+        "type": "function",
+        "function": {
+          "name": "weather"
+        }
+      },
+      "parallel_tool_calls": false,
+      "stream": true,
+      "max_tokens": 512,
+      "temperature": 1.5,
+      "stream_options": {
+        "include_usage": true
+      }
+    },
+    "input-3e92fd34d010": {
+      "model": "anthropic-claude-sonnet-4-6",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Choose a European city for a surprise weekend in spring. Use the weather tool exactly once to check it. Return just the tool call."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "weather",
+            "description": "Return the weather at the given city.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "enum": [
+                    "Rome",
+                    "Madrid",
+                    "Paris",
+                    "Prague",
+                    "Florence",
+                    "Lisbon",
+                    "Oslo",
+                    "Berlin",
+                    "London",
+                    "Dublin",
+                    "Athens",
+                    "Vienna"
+                  ],
+                  "maxLength": 5
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "city"
+              ]
+            }
+          }
+        }
+      ],
+      "tool_choice": {
+        "type": "function",
+        "function": {
+          "name": "weather"
+        }
+      },
+      "parallel_tool_calls": false,
+      "stream": false,
+      "max_tokens": 512
+    },
+    "input-bfbb0111ae65": {
+      "model": "google-gemini-3-5-flash",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Pick one of the following destinations at random for a travel app weather demo. Choose independently. Use the weather tool exactly once. No text. Options: Oslo, Bergen."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "weather",
+            "description": "Return the weather at the given city.",
+            "parameters": {
+              "type": "object",
+              "required": [
+                "city"
+              ],
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "enum": [
+                    "Oslo",
+                    "Bergen"
+                  ]
+                }
+              },
+              "additionalProperties": false,
+              "not": {
+                "properties": {
+                  "city": {
+                    "enum": [
+                      "Bergen"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "tool_choice": {
+        "type": "function",
+        "function": {
+          "name": "weather"
+        }
+      },
+      "parallel_tool_calls": false,
+      "stream": false,
+      "max_tokens": 512,
+      "temperature": 1.5
+    },
+    "input-6689cc3db842": {
+      "model": "openai-gpt-5-4-mini",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Choose a European city for a surprise weekend in spring. Use the weather tool exactly once to check it. Return just the tool call."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "weather",
+            "description": "Return the weather at the given city.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "enum": [
+                    "Rome",
+                    "Madrid",
+                    "Paris",
+                    "Prague",
+                    "Florence",
+                    "Lisbon",
+                    "Oslo",
+                    "Berlin",
+                    "London",
+                    "Dublin",
+                    "Athens",
+                    "Vienna"
+                  ],
+                  "maxLength": 5
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "city"
+              ]
+            }
+          }
+        }
+      ],
+      "tool_choice": {
+        "type": "function",
+        "function": {
+          "name": "weather"
+        }
+      },
+      "parallel_tool_calls": false,
+      "stream": false,
+      "max_tokens": 512
+    },
+    "input-f4b0e79c618c": {
+      "model": "openai-gpt-5-4-mini",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Choose a European city for a surprise weekend in spring. Use the weather tool exactly once to check it. Return just the tool call."
+        }
+      ],
+      "tools": [
+        {
+          "type": "function",
+          "function": {
+            "name": "weather",
+            "description": "Return the weather at the given city.",
+            "parameters": {
+              "type": "object",
+              "properties": {
+                "city": {
+                  "type": "string",
+                  "enum": [
+                    "Rome",
+                    "Madrid",
+                    "Paris",
+                    "Prague",
+                    "Florence",
+                    "Lisbon",
+                    "Oslo",
+                    "Berlin",
+                    "London",
+                    "Dublin",
+                    "Athens",
+                    "Vienna"
+                  ],
+                  "maxLength": 5
+                }
+              },
+              "additionalProperties": false,
+              "required": [
+                "city"
+              ]
+            }
+          }
+        }
+      ],
+      "tool_choice": {
+        "type": "function",
+        "function": {
+          "name": "weather"
+        }
+      },
+      "parallel_tool_calls": false,
+      "stream": true,
+      "max_tokens": 512,
+      "stream_options": {
+        "include_usage": true
+      }
+    }
+  },
+  "observations": [
+    {
+      "source": 3,
+      "wave": 1,
+      "fixture": "input-c991e86acda6",
+      "delivered_model": "anthropic-claude-sonnet-4-6",
+      "route_model_matches": true,
+      "status": 200,
+      "elapsed_ms": 2604,
+      "call_count": 1,
+      "arguments": {
+        "city": "Oslo"
+      },
+      "bill_count": 1,
+      "settlement": "986f6834efb9dac641",
+      "charge_usd": "0.002838150000"
+    },
+    {
+      "source": 7,
+      "wave": 1,
+      "fixture": "input-c991e86acda6",
+      "delivered_model": "anthropic-claude-sonnet-4-6",
+      "route_model_matches": true,
+      "status": 200,
+      "elapsed_ms": 1904,
+      "call_count": 1,
+      "arguments": {
+        "city": "Oslo"
+      },
+      "bill_count": 1,
+      "settlement": "f6bc889750a483ab98",
+      "charge_usd": "0.002838150000"
+    },
+    {
+      "source": 16,
+      "wave": 1,
+      "fixture": "input-7fb3a46d9a5a",
+      "delivered_model": "google-gemini-3-5-flash",
+      "route_model_matches": true,
+      "status": 200,
+      "elapsed_ms": 2063,
+      "call_count": 1,
+      "arguments": {
+        "city": "Berlin"
+      },
+      "bill_count": 1,
+      "settlement": "a2e202a0c9ead44663",
+      "charge_usd": "0.001872675000"
+    },
+    {
+      "source": 17,
+      "wave": 1,
+      "fixture": "input-b80fd57c1b02",
+      "delivered_model": "gemini-3.5-flash",
+      "route_model_matches": true,
+      "status": 200,
+      "elapsed_ms": 2219,
+      "call_count": 1,
+      "arguments": {
+        "city": "Berlin"
+      },
+      "bill_count": 1,
+      "settlement": "2af25d63573b1fccfd",
+      "charge_usd": "0.001976625000"
+    },
+    {
+      "source": 18,
+      "wave": 1,
+      "fixture": "input-c991e86acda6",
+      "delivered_model": "anthropic-claude-sonnet-4-6",
+      "route_model_matches": true,
+      "status": 200,
+      "elapsed_ms": 2203,
+      "call_count": 1,
+      "arguments": {
+        "city": "Berlin"
+      },
+      "bill_count": 1,
+      "settlement": "43ae72b88b641903ec",
+      "charge_usd": "0.002838150000"
+    },
+    {
+      "source": 21,
+      "wave": 1,
+      "fixture": "input-3e92fd34d010",
+      "delivered_model": "anthropic-claude-sonnet-4-6",
+      "route_model_matches": true,
+      "status": 200,
+      "elapsed_ms": 1814,
+      "call_count": 1,
+      "arguments": {
+        "city": "Paris"
+      },
+      "bill_count": 1,
+      "settlement": "b288325e50dc0a77bc",
+      "charge_usd": "0.002718450000"
+    },
+    {
+      "source": 25,
+      "wave": 1,
+      "fixture": "input-bfbb0111ae65",
+      "delivered_model": "google-gemini-3-5-flash",
+      "route_model_matches": true,
+      "status": 200,
+      "elapsed_ms": 2427,
+      "call_count": 1,
+      "arguments": {
+        "city": "Oslo"
+      },
+      "bill_count": 1,
+      "settlement": "0b21f27ea1d075323e",
+      "charge_usd": "0.001294650000"
+    },
+    {
+      "source": 27,
+      "wave": 1,
+      "fixture": "input-7fb3a46d9a5a",
+      "delivered_model": "google-gemini-3-5-flash",
+      "route_model_matches": true,
+      "status": 200,
+      "elapsed_ms": 2433,
+      "call_count": 1,
+      "arguments": {
+        "city": "Rome"
+      },
+      "bill_count": 1,
+      "settlement": "777958cb9ebd85af13",
+      "charge_usd": "0.001504125000"
+    },
+    {
+      "source": 28,
+      "wave": 1,
+      "fixture": "input-bfbb0111ae65",
+      "delivered_model": "google-gemini-3-5-flash",
+      "route_model_matches": true,
+      "status": 200,
+      "elapsed_ms": 2992,
+      "call_count": 1,
+      "arguments": {
+        "city": "Oslo"
+      },
+      "bill_count": 1,
+      "settlement": "d645cd1dc5dd903f02",
+      "charge_usd": "0.002438100000"
+    },
+    {
+      "source": 28,
+      "wave": 2,
+      "fixture": "input-bfbb0111ae65",
+      "delivered_model": "google-gemini-3-5-flash",
+      "route_model_matches": true,
+      "status": 200,
+      "elapsed_ms": 1869,
+      "call_count": 1,
+      "arguments": {
+        "city": "Oslo"
+      },
+      "bill_count": 1,
+      "settlement": "4104b69fed15566a4f",
+      "charge_usd": "0.001105650000"
+    },
+    {
+      "source": 27,
+      "wave": 2,
+      "fixture": "input-7fb3a46d9a5a",
+      "delivered_model": "google-gemini-3-5-flash",
+      "route_model_matches": true,
+      "status": 200,
+      "elapsed_ms": 1917,
+      "call_count": 1,
+      "arguments": {
+        "city": "Madrid"
+      },
+      "bill_count": 1,
+      "settlement": "df44c111d6812b1600",
+      "charge_usd": "0.001872675000"
+    },
+    {
+      "source": 25,
+      "wave": 2,
+      "fixture": "input-bfbb0111ae65",
+      "delivered_model": "google-gemini-3-5-flash",
+      "route_model_matches": true,
+      "status": 200,
+      "elapsed_ms": 2772,
+      "call_count": 1,
+      "arguments": {
+        "city": "Oslo"
+      },
+      "bill_count": 1,
+      "settlement": "062016ceb12f24680a",
+      "charge_usd": "0.002154600000"
+    },
+    {
+      "source": 21,
+      "wave": 2,
+      "fixture": "input-3e92fd34d010",
+      "delivered_model": "anthropic-claude-sonnet-4-6",
+      "route_model_matches": true,
+      "status": 200,
+      "elapsed_ms": 2031,
+      "call_count": 1,
+      "arguments": {
+        "city": "Oslo"
+      },
+      "bill_count": 1,
+      "settlement": "f216897e891b370850",
+      "charge_usd": "0.002718450000"
+    },
+    {
+      "source": 18,
+      "wave": 2,
+      "fixture": "input-c991e86acda6",
+      "delivered_model": "anthropic-claude-sonnet-4-6",
+      "route_model_matches": true,
+      "status": 200,
+      "elapsed_ms": 1744,
+      "call_count": 1,
+      "arguments": {
+        "city": "Berlin"
+      },
+      "bill_count": 1,
+      "settlement": "8f8ae1472cf3641e75",
+      "charge_usd": "0.002838150000"
+    },
+    {
+      "source": 17,
+      "wave": 2,
+      "fixture": "input-b80fd57c1b02",
+      "delivered_model": "gemini-3.5-flash",
+      "route_model_matches": true,
+      "status": 200,
+      "elapsed_ms": 2181,
+      "call_count": 1,
+      "arguments": {
+        "city": "Berlin"
+      },
+      "bill_count": 1,
+      "settlement": "d836cd45c4d3314b01",
+      "charge_usd": "0.001901025000"
+    },
+    {
+      "source": 16,
+      "wave": 2,
+      "fixture": "input-7fb3a46d9a5a",
+      "delivered_model": "google-gemini-3-5-flash",
+      "route_model_matches": true,
+      "status": 200,
+      "elapsed_ms": 2511,
+      "call_count": 1,
+      "arguments": {
+        "city": "Berlin"
+      },
+      "bill_count": 1,
+      "settlement": "794fb398713293fd73",
+      "charge_usd": "0.002118375000"
+    },
+    {
+      "source": 7,
+      "wave": 2,
+      "fixture": "input-c991e86acda6",
+      "delivered_model": "anthropic-claude-sonnet-4-6",
+      "route_model_matches": true,
+      "status": 200,
+      "elapsed_ms": 2004,
+      "call_count": 1,
+      "arguments": {
+        "city": "Oslo"
+      },
+      "bill_count": 1,
+      "settlement": "5b5fa54d6b1edf2c1e",
+      "charge_usd": "0.002838150000"
+    },
+    {
+      "source": 3,
+      "wave": 2,
+      "fixture": "input-c991e86acda6",
+      "delivered_model": "anthropic-claude-sonnet-4-6",
+      "route_model_matches": true,
+      "status": 200,
+      "elapsed_ms": 1731,
+      "call_count": 1,
+      "arguments": {
+        "city": "Oslo"
+      },
+      "bill_count": 1,
+      "settlement": "cec0f2ff7626248984",
+      "charge_usd": "0.002838150000"
+    },
+    {
+      "source": 8,
+      "wave": "control",
+      "fixture": "input-6689cc3db842",
+      "delivered_model": "openai-gpt-5-4-mini",
+      "route_model_matches": true,
+      "status": 200,
+      "elapsed_ms": 1455,
+      "call_count": 1,
+      "arguments": {
+        "city": "Paris"
+      },
+      "bill_count": 1,
+      "settlement": "91d6fe7b5336fd7aca",
+      "charge_usd": "0.000203962500"
+    },
+    {
+      "source": 10,
+      "wave": "control",
+      "fixture": "input-f4b0e79c618c",
+      "delivered_model": "gpt-5.4-mini-2026-03-17",
+      "route_model_matches": true,
+      "status": 200,
+      "elapsed_ms": 942,
+      "call_count": 1,
+      "arguments": {
+        "city": "Paris"
+      },
+      "bill_count": 1,
+      "settlement": "9496ec5024649bddb9",
+      "charge_usd": "0.000203962500"
+    }
+  ]
+}

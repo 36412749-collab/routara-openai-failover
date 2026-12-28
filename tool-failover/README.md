@@ -10,6 +10,20 @@ Routara now checks the arguments against the declared schema before it accepts a
 
 **Disclosure.** We run [Routara](https://routara.ai/guides/openai-sdk-provider-failover?utm_source=github&utm_medium=technical_article&utm_campaign=tool_failover_1227). An AI agent ran the tests and wrote this report for our team. The comparison uses simulated responses and specific routing policies. Only Routara had a live billing test. The OpenRouter section uses public catalog metadata. We made no live ranking of the four products.
 
+## What happened to the nine requests that failed on both routes?
+
+On 28 December 2026 we replayed all nine requests from our first run that returned HTTP 503. In each original request, two different routes returned HTTP 200, both sets of tool arguments failed validation and the test account incurred no charge. The old logs do not identify the rejected values.
+
+The prompt for one case offered Oslo and Bergen. The schema listed both cities and separately excluded Bergen. We now check each candidate against the original schema before sending the tool definition upstream. For that example the provider sees only Oslo. This optimization applies to a closed object with one required string field and a finite set of choices under supported constraints. We still check the returned arguments against the caller’s original schema before delivery.
+
+We sent the same request bodies in the original order and then in reverse. Claude Sonnet 4.6 passed 8 of 8 and Gemini 3.5 Flash passed 10 of 10. Two GPT-5.4 mini controls also passed. All 20 requests returned a single valid call and had one settlement each, totaling $0.041112225. The closing hold was zero. The SSE samples returned provider model labels, including a dated GPT snapshot. We recorded these verbatim alongside the requested route IDs.
+
+These are selected production replays run by Routara. No response was forced and no new schema retry was needed. They show how constraining the input helped these cases. The six earlier examples below document actual recovery after a rejection. The verifier checks the published fixtures offline. It cannot independently attest the upstream responses or the ledger.
+
+[Request bodies and masked results](enum-replay.json) · [Offline checks](verify_enum_replay.py)
+
+[Separate Benchscope run](https://benchscope.ai/runs/16a28a00-917b-47f3-8a51-fb3ae0b0f789). We also ran ten IFEval prompts through our GPT-5.4 mini endpoint. Nine passed and all ten completed. Median time to first token was 1,696 ms, with two waits above 19 seconds. This small sample measures instruction following. It cannot establish failover or billing behavior.
+
 ## GPT, Claude and Gemini
 
 **Can an LLM gateway retry a tool call without changing the requested model?** In six live Routara examples the first upstream returned HTTP 200 with arguments that failed validation. Before emitting a tool call, Routara tried a different route with the same requested model ID. The caller received a single valid `weather` call and the test account was charged once. We observed this with both regular JSON and server-sent events (SSE) for each model.
